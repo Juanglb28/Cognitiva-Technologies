@@ -1,0 +1,19 @@
+# Cognitiva Technologies — Dependencias Python
+#
+# Este proyecto es un sitio estático (HTML/CSS/JS puro).
+# No requiere dependencias de Python para producción.
+#
+# Las siguientes dependencias son OPCIONALES para desarrollo local
+# o scripts de utilidad (minificación, auditoría, etc.)
+
+# Servidor de desarrollo local
+# Uso: python -m http.server 8080  (incluido en Python 3, sin instalar)
+
+# Opcional: servidor con recarga automática
+# livereload==2.6.3
+
+# Opcional: minificador HTML para producción
+# htmlmin==0.1.12
+
+# Opcional: auditoría de links rotos
+# linkchecker==10.4.0

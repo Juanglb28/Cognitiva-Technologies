@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Política de Tratamiento de Datos — Cognitiva Technologies</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:            #080B12;
+      --bg-card:       #0F1420;
+      --primary:       #8B5CF6;
+      --primary-light: #C4B5FD;
+      --gradient:      linear-gradient(135deg, #8B5CF6 0%, #0EA5E9 100%);
+      --border:        rgba(139,92,246,0.22);
+      --border-subtle: rgba(255,255,255,0.06);
+      --text:          #F0F4FF;
+      --text-muted:    #8892B0;
+      --text-dim:      #4A5568;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 1rem; line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      padding: 0 5%; height: 64px;
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(8,11,18,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-logo {
+      font-family: 'Lexend', sans-serif; font-weight: 700; font-size: 1.2rem;
+      background: var(--gradient); -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent; background-clip: text;
+      text-decoration: none;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+
+    .nav-back {
+      font-family: 'Lexend', sans-serif; font-size: 0.8rem; font-weight: 500;
+      color: var(--text-muted); text-decoration: none;
+      display: flex; align-items: center; gap: 0.4rem; transition: color 0.2s;
+    }
+    .nav-back:hover { color: var(--primary-light); }
+
+    .doc-hero {
+      padding: 4rem 5% 3rem;
+      border-bottom: 1px solid var(--border-subtle);
+      background: linear-gradient(180deg, rgba(139,92,246,0.05) 0%, transparent 100%);
+    }
+
+    .doc-tag {
+      display: inline-block; padding: 0.3rem 1rem;
+      background: rgba(139,92,246,0.08); border: 1px solid var(--border);
+      border-radius: 999px; font-family: 'Lexend', sans-serif;
+      font-size: 0.7rem; font-weight: 500; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--primary-light); margin-bottom: 1.25rem;
+    }
+
+    .doc-title {
+      font-family: 'Lexend', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 1rem;
+    }
+
+    .doc-meta { font-size: 0.88rem; color: var(--text-dim); }
+    .doc-meta span { color: var(--text-muted); }
+
+    /* TOC */
+    .toc {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 1.5rem;
+      margin-bottom: 2.75rem;
+    }
+    .toc-title {
+      font-family: 'Lexend', sans-serif; font-size: 0.75rem; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase; color: var(--primary-light);
+      margin-bottom: 1rem;
+    }
+    .toc ol { list-style: none; counter-reset: toc-counter; display: flex; flex-direction: column; gap: 0.3rem; }
+    .toc ol li { counter-increment: toc-counter; }
+    .toc ol li a {
+      color: var(--text-muted); text-decoration: none; font-size: 0.92rem;
+      display: flex; align-items: center; gap: 0.5rem; transition: color 0.2s;
+    }
+    .toc ol li a::before {
+      content: counter(toc-counter, decimal-leading-zero);
+      font-family: 'Lexend', sans-serif; font-size: 0.7rem; font-weight: 600;
+      color: var(--primary); min-width: 22px;
+    }
+    .toc ol li a:hover { color: var(--primary-light); }
+
+    .doc-layout { max-width: 840px; margin: 0 auto; padding: 3rem 5% 6rem; }
+
+    .doc-section { margin-bottom: 2.75rem; scroll-margin-top: 80px; }
+
+    .doc-section h2 {
+      font-family: 'Lexend', sans-serif;
+      font-size: 1.15rem; font-weight: 600; letter-spacing: -0.01em;
+      color: var(--text); margin-bottom: 0.875rem; padding-bottom: 0.625rem;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex; align-items: center; gap: 0.625rem;
+    }
+
+    .doc-section h2 .num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 26px; height: 26px; border-radius: 8px;
+      background: rgba(139,92,246,0.12); color: var(--primary-light);
+      font-size: 0.75rem; font-weight: 700; flex-shrink: 0;
+    }
+
+    .doc-section h3 {
+      font-family: 'Lexend', sans-serif; font-size: 0.95rem; font-weight: 600;
+      color: var(--text); margin: 1.25rem 0 0.5rem;
+    }
+
+    .doc-section p { color: var(--text-muted); margin-bottom: 0.75rem; }
+    .doc-section p:last-child { margin-bottom: 0; }
+
+    .doc-section ul, .doc-section ol {
+      list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .doc-section ul li, .doc-section ol li {
+      color: var(--text-muted); padding-left: 1.25rem; position: relative;
+    }
+
+    .doc-section ul li::before {
+      content: ''; position: absolute; left: 0; top: 0.62em;
+      width: 5px; height: 5px; border-radius: 50%; background: var(--primary); opacity: 0.6;
+    }
+
+    .doc-section ol { counter-reset: list-counter; }
+    .doc-section ol li { counter-increment: list-counter; padding-left: 1.75rem; }
+    .doc-section ol li::before {
+      content: counter(list-counter) '.';
+      position: absolute; left: 0; color: var(--primary-light);
+      font-family: 'Lexend', sans-serif; font-size: 0.8rem; font-weight: 600;
+    }
+
+    .highlight-box {
+      background: rgba(139,92,246,0.06); border: 1px solid var(--border);
+      border-radius: 14px; padding: 1.25rem 1.5rem; margin: 1rem 0;
+    }
+    .highlight-box p { color: var(--text-muted); margin: 0; }
+    .highlight-box p + p { margin-top: 0.5rem; }
+    .highlight-box strong { color: var(--text); }
+
+    .definition-grid {
+      display: flex; flex-direction: column; gap: 0.875rem; margin-top: 0.5rem;
+    }
+    .definition-item {
+      background: var(--bg-card); border: 1px solid var(--border-subtle);
+      border-radius: 12px; padding: 1rem 1.25rem;
+    }
+    .definition-term {
+      font-family: 'Lexend', sans-serif; font-size: 0.82rem; font-weight: 600;
+      color: var(--primary-light); margin-bottom: 0.3rem; letter-spacing: 0.02em;
+    }
+    .definition-desc { color: var(--text-muted); font-size: 0.93rem; }
+
+    .principle-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 0.875rem; margin-top: 0.5rem;
+    }
+    .principle-item {
+      background: var(--bg-card); border: 1px solid var(--border-subtle);
+      border-radius: 12px; padding: 1rem 1.25rem;
+    }
+    .principle-name {
+      font-family: 'Lexend', sans-serif; font-size: 0.82rem; font-weight: 600;
+      color: var(--text); margin-bottom: 0.3rem;
+      display: flex; align-items: center; gap: 0.4rem;
+    }
+    .principle-name::before {
+      content: ''; display: inline-block; width: 6px; height: 6px;
+      border-radius: 50%; background: var(--gradient); background: linear-gradient(135deg, #8B5CF6, #0EA5E9);
+      flex-shrink: 0;
+    }
+    .principle-item p { color: var(--text-muted); font-size: 0.88rem; }
+
+    .contact-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 1.5rem; display: flex; flex-direction: column; gap: 0.5rem;
+    }
+    .contact-card .label {
+      font-family: 'Lexend', sans-serif; font-size: 0.7rem; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase; color: var(--primary-light); margin-bottom: 0.25rem;
+    }
+    .contact-card p { color: var(--text-muted); margin: 0; font-size: 0.95rem; }
+    .contact-card a { color: var(--primary-light); text-decoration: none; }
+    .contact-card a:hover { text-decoration: underline; }
+
+    .rights-grid {
+      display: flex; flex-direction: column; gap: 0.75rem; margin-top: 0.5rem;
+    }
+    .right-item {
+      background: var(--bg-card); border: 1px solid var(--border-subtle);
+      border-radius: 12px; padding: 0.875rem 1.25rem;
+      display: flex; gap: 1rem; align-items: flex-start;
+    }
+    .right-letter {
+      font-family: 'Lexend', sans-serif; font-size: 0.75rem; font-weight: 700;
+      color: var(--primary-light); background: rgba(139,92,246,0.12);
+      width: 28px; height: 28px; border-radius: 8px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 0.1rem;
+    }
+    .right-text strong { color: var(--text); font-size: 0.9rem; display: block; margin-bottom: 0.2rem; }
+    .right-text p { color: var(--text-muted); font-size: 0.88rem; margin: 0; }
+
+    hr { border: none; border-top: 1px solid var(--border-subtle); margin: 2rem 0; }
+
+    .doc-footer {
+      text-align: center; padding: 2rem 5%;
+      border-top: 1px solid var(--border-subtle);
+      color: var(--text-dim); font-size: 0.85rem;
+    }
+
+    @media (max-width: 600px) {
+      .doc-hero { padding: 2.5rem 5% 2rem; }
+      .principle-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-logo">
+      <svg width="22" height="26" viewBox="0 0 26 30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="lg-ptd" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#8B5CF6"/>
+            <stop offset="100%" stop-color="#0EA5E9"/>
+          </linearGradient>
+        </defs>
+        <polygon points="13,1 25,7.5 25,22.5 13,29 1,22.5 1,7.5" fill="url(#lg-ptd)"/>
+        <text x="13" y="15.5" text-anchor="middle" dominant-baseline="central"
+              font-family="Lexend, sans-serif" font-weight="700" font-size="12" fill="white">C</text>
+      </svg>
+      Cognitiva<span style="font-weight:300"> Tech</span>
+    </a>
+    <a href="javascript:window.close()" class="nav-back">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+      Volver
+    </a>
+  </nav>
+
+  <div class="doc-hero">
+    <div style="max-width:840px; margin:0 auto;">
+      <div class="doc-tag">Legal</div>
+      <h1 class="doc-title">Política de Tratamiento de Datos Personales</h1>
+      <p class="doc-meta">
+        <span>Cognitiva Technologies S.A.S.</span> &nbsp;·&nbsp;
+        Última actualización: junio de 2025 &nbsp;·&nbsp;
+        Vigente desde: junio de 2025
+      </p>
+    </div>
+  </div>
+
+  <div class="doc-layout">
+
+    <div class="toc">
+      <p class="toc-title">Contenido</p>
+      <ol>
+        <li><a href="#s1">Marco Legal</a></li>
+        <li><a href="#s2">Ámbito de Aplicación</a></li>
+        <li><a href="#s3">Identificación del Responsable</a></li>
+        <li><a href="#s4">Definiciones</a></li>
+        <li><a href="#s5">Principios del Tratamiento</a></li>
+        <li><a href="#s6">Datos Personales Tratados</a></li>
+        <li><a href="#s7">Finalidades del Tratamiento</a></li>
+        <li><a href="#s8">Autorización del Titular</a></li>
+        <li><a href="#s9">Derechos del Titular</a></li>
+        <li><a href="#s10">Deberes del Responsable</a></li>
+        <li><a href="#s11">Transferencia y Transmisión de Datos</a></li>
+        <li><a href="#s12">Tiempo de Conservación</a></li>
+        <li><a href="#s13">Seguridad de la Información</a></li>
+        <li><a href="#s14">Canal de Atención y Peticiones</a></li>
+        <li><a href="#s15">Vigencia y Modificaciones</a></li>
+      </ol>
+    </div>
+
+    <div class="doc-section" id="s1">
+      <h2><span class="num">1</span> Marco Legal</h2>
+      <p>La presente Política de Tratamiento de Datos Personales es adoptada por <strong style="color:var(--text)">Cognitiva Technologies S.A.S.</strong> en cumplimiento de las siguientes disposiciones normativas vigentes en la República de Colombia:</p>
+      <ul>
+        <li><strong style="color:var(--text)">Constitución Política de Colombia</strong>, artículo 15: derecho al habeas data y a la intimidad</li>
+        <li><strong style="color:var(--text)">Ley Estatutaria 1581 de 2012</strong>: Régimen General de Protección de Datos Personales</li>
+        <li><strong style="color:var(--text)">Decreto 1377 de 2013</strong>: Reglamentario de la Ley 1581 de 2012</li>
+        <li><strong style="color:var(--text)">Decreto 1074 de 2015</strong>: Decreto Único Reglamentario del Sector Comercio, Industria y Turismo</li>
+        <li>Circulares y resoluciones emitidas por la <strong style="color:var(--text)">Superintendencia de Industria y Comercio (SIC)</strong></li>
+      </ul>
+    </div>
+
+    <div class="doc-section" id="s2">
+      <h2><span class="num">2</span> Ámbito de Aplicación</h2>
+      <p>La presente política aplica a todo tratamiento de datos personales que realice Cognitiva Technologies S.A.S. en el territorio colombiano, así como a los tratamientos realizados fuera del país cuando se apliquen las leyes colombianas por disposición del derecho internacional o convencional, y se aplica a:</p>
+      <ul>
+        <li>Personas naturales que contacten a Cognitiva a través de formularios web, correo electrónico u otros medios digitales</li>
+        <li>Clientes actuales y potenciales</li>
+        <li>Proveedores y aliados comerciales que sean personas naturales</li>
+        <li>Colaboradores y terceros vinculados a la empresa</li>
+      </ul>
+    </div>
+
+    <div class="doc-section" id="s3">
+      <h2><span class="num">3</span> Identificación del Responsable del Tratamiento</h2>
+      <div class="contact-card">
+        <div class="label">Responsable del tratamiento</div>
+        <p><strong style="color:var(--text)">Cognitiva Technologies S.A.S.</strong></p>
+        <p>NIT: En proceso de registro ante la DIAN</p>
+        <p>Domicilio principal: República de Colombia</p>
+        <p>Correo electrónico: <a href="mailto:privacidad@cognitiva.com.co">privacidad@cognitiva.com.co</a></p>
+        <p>Sitio web: <a href="#">www.cognitiva.com.co</a></p>
+      </div>
+    </div>
+
+    <div class="doc-section" id="s4">
+      <h2><span class="num">4</span> Definiciones</h2>
+      <p>Para efectos de la presente política se adoptan las definiciones establecidas en el artículo 3 de la Ley 1581 de 2012:</p>
+      <div class="definition-grid">
+        <div class="definition-item">
+          <div class="definition-term">Autorización</div>
+          <div class="definition-desc">Consentimiento previo, expreso e informado del Titular para llevar a cabo el Tratamiento de datos personales.</div>
+        </div>
+        <div class="definition-item">
+          <div class="definition-term">Base de Datos</div>
+          <div class="definition-desc">Conjunto organizado de datos personales que sea objeto de Tratamiento.</div>
+        </div>
+        <div class="definition-item">
+          <div class="definition-term">Dato Personal</div>
+          <div class="definition-desc">Cualquier información vinculada o que pueda asociarse a una o varias personas naturales determinadas o determinables.</div>
+        </div>
+        <div class="definition-item">
+          <div class="definition-term">Dato Sensible</div>
+          <div class="definition-desc">Aquel que afecta la intimidad del Titular o cuyo uso indebido puede generar su discriminación, tales como datos de salud, vida sexual, origen racial o étnico, opiniones políticas, convicciones religiosas, filosóficas o morales.</div>
+        </div>
+        <div class="definition-item">
+          <div class="definition-term">Encargado del Tratamiento</div>
+          <div class="definition-desc">Persona natural o jurídica, pública o privada, que por sí misma o en asocio con otros, realice el Tratamiento de datos personales por cuenta del Responsable.</div>
+        </div>
+        <div class="definition-item">
+          <div class="definition-term">Responsable del Tratamiento</div>
+          <div class="definition-desc">Persona natural o jurídica, pública o privada, que por sí misma o en asocio con otros, decida sobre la base de datos y/o el Tratamiento de los datos.</div>
+        </div>
+        <div class="definition-item">
+          <div class="definition-term">Titular</div>
+          <div class="definition-desc">Persona natural cuyos datos personales sean objeto de Tratamiento.</div>
+        </div>
+        <div class="definition-item">
+          <div class="definition-term">Tratamiento</div>
+          <div class="definition-desc">Cualquier operación o conjunto de operaciones sobre datos personales, tales como la recolección, almacenamiento, uso, circulación o supresión.</div>
+        </div>
+        <div class="definition-item">
+          <div class="definition-term">Transferencia</div>
+          <div class="definition-desc">El tratamiento que implica la comunicación de datos personales entre el Responsable y otra persona jurídica, en Colombia o en el exterior.</div>
+        </div>
+        <div class="definition-item">
+          <div class="definition-term">Transmisión</div>
+          <div class="definition-desc">Tratamiento de datos personales que implica la comunicación de éstos dentro o fuera del territorio nacional cuando tenga por objeto la realización de un Tratamiento por el Encargado.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="doc-section" id="s5">
+      <h2><span class="num">5</span> Principios del Tratamiento</h2>
+      <p>Cognitiva Technologies garantiza el cumplimiento de los siguientes principios en el tratamiento de datos personales, conforme al artículo 4 de la Ley 1581 de 2012:</p>
+      <div class="principle-grid">
+        <div class="principle-item">
+          <div class="principle-name">Legalidad</div>
+          <p>El tratamiento es una actividad reglada y se sujeta a las disposiciones legales vigentes.</p>
+        </div>
+        <div class="principle-item">
+          <div class="principle-name">Finalidad</div>
+          <p>El tratamiento obedece a una finalidad legítima, informada al Titular antes o al momento de la recolección.</p>
+        </div>
+        <div class="principle-item">
+          <div class="principle-name">Libertad</div>
+          <p>El tratamiento solo puede ejercerse con el consentimiento previo, expreso e informado del Titular.</p>
+        </div>
+        <div class="principle-item">
+          <div class="principle-name">Veracidad o Calidad</div>
+          <p>La información debe ser veraz, completa, exacta, actualizada, comprobable y comprensible.</p>
+        </div>
+        <div class="principle-item">
+          <div class="principle-name">Transparencia</div>
+          <p>El Titular tiene derecho a obtener información sobre los datos que se traten y la forma en que se hace.</p>
+        </div>
+        <div class="principle-item">
+          <div class="principle-name">Acceso y Circulación Restringida</div>
+          <p>Los datos solo pueden ser proporcionados a personas autorizadas y en los casos previstos por la ley.</p>
+        </div>
+        <div class="principle-item">
+          <div class="principle-name">Seguridad</div>
+          <p>Se adoptarán medidas técnicas, humanas y administrativas para proteger los datos contra acceso no autorizado o pérdida.</p>
+        </div>
+        <div class="principle-item">
+          <div class="principle-name">Confidencialidad</div>
+          <p>Los que intervengan en el tratamiento están obligados a guardar reserva sobre los datos, aun después de concluida su relación.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="doc-section" id="s6">
+      <h2><span class="num">6</span> Datos Personales Objeto de Tratamiento</h2>
+      <h3>6.1 Datos recopilados directamente</h3>
+      <ul>
+        <li>Nombre y apellidos completos</li>
+        <li>Número de teléfono o celular</li>
+        <li>Dirección de correo electrónico</li>
+        <li>Nombre y datos de la empresa u organización</li>
+        <li>Información sobre el reto o necesidad de negocio (texto libre)</li>
+      </ul>
+      <h3>6.2 Datos recopilados automáticamente</h3>
+      <ul>
+        <li>Dirección IP del dispositivo de acceso</li>
+        <li>Tipo y versión del navegador</li>
+        <li>Sistema operativo y tipo de dispositivo</li>
+        <li>Páginas visitadas y tiempo de permanencia en el sitio</li>
+        <li>Fuente de tráfico (referencia o URL de origen)</li>
+      </ul>
+      <div class="highlight-box">
+        <p><strong>Datos sensibles:</strong> Cognitiva Technologies no solicita ni trata datos sensibles en los términos del artículo 5 de la Ley 1581 de 2012. En caso de que el Titular los revele voluntariamente en el campo de descripción libre, serán tratados con el máximo nivel de confidencialidad.</p>
+      </div>
+    </div>
+
+    <div class="doc-section" id="s7">
+      <h2><span class="num">7</span> Finalidades del Tratamiento</h2>
+      <p>Los datos personales recopilados serán tratados para las siguientes finalidades:</p>
+      <ol>
+        <li>Atender solicitudes de contacto, información y diagnóstico tecnológico</li>
+        <li>Agendar y gestionar reuniones o sesiones de consultoría</li>
+        <li>Elaborar propuestas comerciales personalizadas y cotizaciones</li>
+        <li>Gestionar la relación contractual en caso de que se suscriba un contrato de servicios</li>
+        <li>Enviar comunicaciones comerciales, boletines informativos y contenidos de valor, cuando el Titular haya otorgado autorización expresa para ello</li>
+        <li>Realizar análisis estadísticos anonimizados para la mejora de nuestros servicios y sitio web</li>
+        <li>Dar cumplimiento a obligaciones legales, fiscales y regulatorias aplicables en Colombia</li>
+        <li>Prevenir actividades fraudulentas o ilícitas</li>
+        <li>Gestionar peticiones, quejas, reclamos y recursos (PQRR)</li>
+      </ol>
+      <p>Cualquier finalidad distinta a las descritas requerirá una nueva autorización expresa del Titular.</p>
+    </div>
+
+    <div class="doc-section" id="s8">
+      <h2><span class="num">8</span> Autorización del Titular</h2>
+      <p>De conformidad con el artículo 9 de la Ley 1581 de 2012, el tratamiento de datos personales requiere la autorización previa, expresa e informada del Titular. Cognitiva Technologies obtiene esta autorización mediante:</p>
+      <ul>
+        <li>La marcación de la casilla de aceptación dispuesta en los formularios web antes del envío</li>
+        <li>La firma de contratos de prestación de servicios que incluyan cláusula de tratamiento de datos</li>
+        <li>El envío voluntario de información a través de correo electrónico u otros medios con fines de contacto</li>
+      </ul>
+      <p>La autorización puede ser revocada en cualquier momento por el Titular, sin que ello tenga efectos retroactivos, mediante comunicación escrita dirigida al canal de atención descrito en la sección 14 de esta política.</p>
+      <div class="highlight-box">
+        <p><strong>Excepción:</strong> No se requiere autorización cuando los datos son de naturaleza pública, cuando el tratamiento sea necesario para el cumplimiento de obligaciones legales, o en los demás casos previstos en el artículo 10 de la Ley 1581 de 2012.</p>
+      </div>
+    </div>
+
+    <div class="doc-section" id="s9">
+      <h2><span class="num">9</span> Derechos del Titular</h2>
+      <p>De conformidad con el artículo 8 de la Ley 1581 de 2012, el Titular de datos personales tiene los siguientes derechos:</p>
+      <div class="rights-grid">
+        <div class="right-item">
+          <div class="right-letter">a</div>
+          <div class="right-text">
+            <strong>Acceso</strong>
+            <p>Conocer, actualizar y rectificar sus datos personales frente a los Responsables del Tratamiento o Encargados.</p>
+          </div>
+        </div>
+        <div class="right-item">
+          <div class="right-letter">b</div>
+          <div class="right-text">
+            <strong>Prueba de autorización</strong>
+            <p>Solicitar prueba de la autorización otorgada, salvo cuando expresamente se exceptúe como requisito para el Tratamiento.</p>
+          </div>
+        </div>
+        <div class="right-item">
+          <div class="right-letter">c</div>
+          <div class="right-text">
+            <strong>Información</strong>
+            <p>Ser informado por el Responsable del Tratamiento o el Encargado del Tratamiento, previa solicitud, respecto del uso que le ha dado a sus datos personales.</p>
+          </div>
+        </div>
+        <div class="right-item">
+          <div class="right-letter">d</div>
+          <div class="right-text">
+            <strong>Queja ante la SIC</strong>
+            <p>Presentar ante la Superintendencia de Industria y Comercio quejas por infracciones a lo dispuesto en la Ley 1581 de 2012.</p>
+          </div>
+        </div>
+        <div class="right-item">
+          <div class="right-letter">e</div>
+          <div class="right-text">
+            <strong>Revocatoria y supresión</strong>
+            <p>Revocar la autorización y/o solicitar la supresión del dato cuando en el Tratamiento no se respeten los principios, derechos y garantías constitucionales y legales.</p>
+          </div>
+        </div>
+        <div class="right-item">
+          <div class="right-letter">f</div>
+          <div class="right-text">
+            <strong>Acceso gratuito</strong>
+            <p>Acceder en forma gratuita a sus datos personales que hayan sido objeto de Tratamiento.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="doc-section" id="s10">
+      <h2><span class="num">10</span> Deberes del Responsable del Tratamiento</h2>
+      <p>Cognitiva Technologies, en su calidad de Responsable del Tratamiento, cumplirá los siguientes deberes conforme al artículo 17 de la Ley 1581 de 2012:</p>
+      <ul>
+        <li>Garantizar al Titular, en todo tiempo, el pleno y efectivo ejercicio del derecho de hábeas data</li>
+        <li>Solicitar y conservar, en las condiciones previstas en la ley, copia de la autorización otorgada por el Titular</li>
+        <li>Informar debidamente al Titular sobre la finalidad de la recolección y los derechos que le asisten</li>
+        <li>Conservar la información bajo las condiciones de seguridad necesarias para impedir su adulteración, pérdida, consulta, uso o acceso no autorizado o fraudulento</li>
+        <li>Garantizar que la información suministrada al Encargado del Tratamiento sea veraz, completa, exacta, actualizada, comprobable y comprensible</li>
+        <li>Actualizar la información, comunicando de forma oportuna al Encargado del Tratamiento todas las novedades</li>
+        <li>Tramitar las consultas y reclamos formulados en los términos señalados en la ley</li>
+        <li>Informar a la Superintendencia de Industria y Comercio cuando se presenten violaciones a los códigos de seguridad</li>
+        <li>Cumplir las instrucciones y requerimientos que imparta la SIC</li>
+      </ul>
+    </div>
+
+    <div class="doc-section" id="s11">
+      <h2><span class="num">11</span> Transferencia y Transmisión de Datos Personales</h2>
+      <h3>11.1 Encargados del Tratamiento</h3>
+      <p>Cognitiva Technologies puede transmitir datos personales a encargados del tratamiento que actúen exclusivamente bajo sus instrucciones, entre ellos:</p>
+      <ul>
+        <li>Proveedores de infraestructura en la nube (Amazon Web Services, Google Cloud Platform, Vercel)</li>
+        <li>Plataformas de correo electrónico y automatización (Resend, Mailchimp o equivalentes)</li>
+        <li>Sistemas de gestión de relaciones con clientes (CRM)</li>
+        <li>Herramientas de análisis y métricas web anonimizadas</li>
+      </ul>
+      <p>Con todos los encargados del tratamiento se suscribirán los acuerdos de procesamiento de datos (DPA) exigidos por la normativa aplicable.</p>
+      <h3>11.2 Transferencias internacionales</h3>
+      <p>En caso de que algún encargado se encuentre en un país extranjero, Cognitiva Technologies verificará que dicho país cuente con niveles adecuados de protección de datos personales o adoptará las medidas alternativas exigidas por la Superintendencia de Industria y Comercio para autorizar dicha transferencia, conforme al artículo 26 de la Ley 1581 de 2012.</p>
+      <div class="highlight-box">
+        <p><strong>Prohibición:</strong> En ningún caso los datos personales serán vendidos, arrendados ni cedidos a terceros con finalidades comerciales propias o distintas a las declaradas en esta política.</p>
+      </div>
+    </div>
+
+    <div class="doc-section" id="s12">
+      <h2><span class="num">12</span> Tiempo de Conservación de los Datos</h2>
+      <p>Los datos personales se conservarán durante el tiempo necesario para cumplir las finalidades del tratamiento y, como mínimo, durante los plazos exigidos por las obligaciones legales aplicables:</p>
+      <ul>
+        <li><strong style="color:var(--text)">Datos de prospectos sin relación contractual:</strong> hasta 2 años desde la última interacción, o hasta que el titular revoque su consentimiento</li>
+        <li><strong style="color:var(--text)">Datos de clientes con relación contractual:</strong> durante la vigencia del contrato y por 5 años adicionales, conforme a las obligaciones fiscales y mercantiles</li>
+        <li><strong style="color:var(--text)">Datos de comunicaciones y suscripciones:</strong> hasta que el titular solicite la baja o revoque el consentimiento</li>
+        <li><strong style="color:var(--text)">Logs y datos técnicos de seguridad:</strong> hasta 12 meses</li>
+      </ul>
+      <p>Finalizado el período de conservación, los datos serán eliminados de forma segura e irrecuperable o anonimizados para fines estadísticos.</p>
+    </div>
+
+    <div class="doc-section" id="s13">
+      <h2><span class="num">13</span> Seguridad de la Información</h2>
+      <p>Cognitiva Technologies adopta las medidas de seguridad técnicas, administrativas y físicas necesarias para proteger los datos personales contra acceso no autorizado, pérdida, alteración, divulgación o destrucción. Entre las medidas implementadas se encuentran:</p>
+      <ul>
+        <li>Cifrado de datos en tránsito mediante protocolos TLS/HTTPS</li>
+        <li>Control de accesos basado en roles y principio de mínimo privilegio</li>
+        <li>Autenticación de doble factor para sistemas internos</li>
+        <li>Acuerdos de confidencialidad con todo el personal y colaboradores externos</li>
+        <li>Revisiones periódicas de seguridad y auditorías de acceso</li>
+        <li>Plan de respuesta a incidentes de seguridad</li>
+      </ul>
+      <p>En caso de que se produzca una violación de seguridad de los datos que pueda afectar los derechos de los Titulares, Cognitiva Technologies notificará a la Superintendencia de Industria y Comercio y, de ser pertinente, a los Titulares afectados, en los plazos y condiciones establecidos por la normativa vigente.</p>
+    </div>
+
+    <div class="doc-section" id="s14">
+      <h2><span class="num">14</span> Canal de Atención — Peticiones, Consultas y Reclamos</h2>
+      <p>Para ejercer sus derechos como Titular o para presentar peticiones, quejas o reclamos relacionados con el tratamiento de sus datos personales, puede comunicarse con Cognitiva Technologies a través del siguiente canal:</p>
+      <div class="contact-card">
+        <div class="label">Canal oficial de habeas data</div>
+        <p>Correo electrónico: <a href="mailto:privacidad@cognitiva.com.co">privacidad@cognitiva.com.co</a></p>
+        <p>Asunto del mensaje: <strong style="color:var(--text)">"Solicitud habeas data — [su nombre]"</strong></p>
+      </div>
+
+      <h3 style="margin-top:1.5rem;">Procedimiento y tiempos de respuesta</h3>
+      <ul>
+        <li><strong style="color:var(--text)">Consultas:</strong> serán atendidas en un término máximo de <strong style="color:var(--text)">10 días hábiles</strong> contados a partir de la fecha de recepción. Cuando no fuere posible atender la consulta dentro de dicho término, se informará al interesado antes del vencimiento del plazo, expresando los motivos de la demora y señalando la fecha en que se atenderá su consulta, la cual en ningún caso podrá superar los 5 días hábiles siguientes al vencimiento del primer término.</li>
+        <li><strong style="color:var(--text)">Reclamos:</strong> serán tramitados en un término máximo de <strong style="color:var(--text)">15 días hábiles</strong> contados a partir del día siguiente a la fecha de su recepción. Cuando no fuere posible atender el reclamo dentro de dicho término, se informará al interesado antes del vencimiento del mismo, expresando los motivos de la demora y señalando la fecha en que se atenderá su reclamo, la cual en ningún caso podrá superar los 8 días hábiles siguientes al vencimiento del primer término.</li>
+      </ul>
+      <p>Si la solicitud es incompleta, Cognitiva Technologies solicitará al Titular, dentro de los 5 días hábiles siguientes a la recepción, que aporte la información faltante. Transcurridos 2 meses sin que el Titular presente la información requerida, se entenderá que ha desistido.</p>
+      <div class="highlight-box">
+        <p>Si considera que su solicitud no fue atendida satisfactoriamente, puede presentar una queja formal ante la <strong>Superintendencia de Industria y Comercio (SIC)</strong> en: <a href="https://www.sic.gov.co" target="_blank" rel="noopener" style="color:var(--primary-light);">www.sic.gov.co</a></p>
+      </div>
+    </div>
+
+    <div class="doc-section" id="s15">
+      <h2><span class="num">15</span> Vigencia y Modificaciones</h2>
+      <p>La presente Política de Tratamiento de Datos Personales rige a partir de su fecha de publicación: <strong style="color:var(--text)">junio de 2025</strong>.</p>
+      <p>Cognitiva Technologies se reserva el derecho de modificar o actualizar esta política en cualquier momento, en concordancia con cambios normativos, jurisprudenciales o en sus procesos internos. Cualquier modificación sustancial será notificada a los Titulares a través del correo electrónico registrado y publicada en el sitio web de la empresa con al menos 10 días hábiles de anticipación a su entrada en vigor.</p>
+      <p>Las bases de datos sobre las que se aplica la presente política tendrán la misma vigencia que la actividad comercial de Cognitiva Technologies S.A.S. y, en todo caso, por el tiempo mínimo que exijan las obligaciones legales aplicables.</p>
+    </div>
+
+    <hr>
+
+    <p style="color:var(--text-dim); font-size:0.875rem; text-align:center;">
+      La presente Política de Tratamiento de Datos Personales ha sido adoptada en cumplimiento de la Ley Estatutaria 1581 de 2012, el Decreto 1377 de 2013 y demás normas aplicables en la República de Colombia, y fue aprobada por la administración de Cognitiva Technologies S.A.S. en junio de 2025.
+    </p>
+
+  </div>
+
+  <footer class="doc-footer">
+    <p>© 2025 Cognitiva Technologies S.A.S. — Todos los derechos reservados. &nbsp;|&nbsp; Ley 1581 de 2012 · Decreto 1377 de 2013</p>
+  </footer>
+
+</body>
+</html>

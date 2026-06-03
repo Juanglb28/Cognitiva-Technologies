@@ -1,0 +1,27 @@
+[build]
+  publish = "."
+
+[[redirects]]
+  from    = "/identidad"
+  to      = "/cognitiva-identidad.html"
+  status  = 200
+
+[[redirects]]
+  from    = "/privacidad"
+  to      = "/acuerdo-privacidad.html"
+  status  = 200
+
+[[redirects]]
+  from    = "/datos"
+  to      = "/politica-tratamiento-datos.html"
+  status  = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options           = "SAMEORIGIN"
+    X-Content-Type-Options    = "nosniff"
+    X-XSS-Protection          = "1; mode=block"
+    Referrer-Policy           = "strict-origin-when-cross-origin"
+    Permissions-Policy        = "camera=(), microphone=(), geolocation=()"
+    Cache-Control             = "public, max-age=3600, must-revalidate"

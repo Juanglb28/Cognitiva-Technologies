@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cognitiva — Identidad Corporativa · Visión, Misión y Propósito</title>
+  <meta name="description" content="Conoce la visión, misión y propósito de Cognitiva Technologies — la consultora tecnológica que lidera la transformación digital en Latinoamérica." />
+  <meta property="og:title" content="Cognitiva — Identidad Corporativa" />
+  <meta property="og:description" content="Visión, misión y propósito de Cognitiva Technologies." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary: #8B5CF6;
+      --primary-light: #C4B5FD;
+      --cyan: #0284C7;
+      --bg: #080B12;
+      --bg-card: #0F1420;
+      --bg-card2: #141927;
+      --border: rgba(139,92,246,0.22);
+      --border-subtle: rgba(255,255,255,0.05);
+      --text: #F0F4FF;
+      --text-muted: #8892B0;
+      --text-dim: #4A5568;
+      --gradient: linear-gradient(135deg, #8B5CF6 0%, #0EA5E9 100%);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Source Sans 3', sans-serif;
+      background-color: #0D1117;
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── FULL-PAGE GRID MESH ── */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(139,92,246,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(139,92,246,0.05) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 100% 100% at 50% 0%, black 20%, transparent 80%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── NOISE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 0 5%;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #060810;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-logo {
+      font-family: 'Lexend', sans-serif;
+      font-weight: 700;
+      font-size: 1.4rem;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+    .nav-logo span { font-weight: 300; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      position: relative;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      transition: opacity 0.25s;
+    }
+
+    .nav-links a.active {
+      opacity: 1;
+    }
+
+    .nav-links a:not(.nav-cta)::after {
+      content: '';
+      position: absolute;
+      left: 0; bottom: -3px;
+      width: 0; height: 1.5px;
+      background: var(--gradient);
+      border-radius: 999px;
+      transition: width 0.325s ease;
+    }
+
+    .nav-links a.active::after { width: 100%; }
+    .nav-links a:not(.nav-cta):hover { opacity: 0.8; }
+    .nav-links a:not(.nav-cta):hover::after { width: 100%; }
+
+    .nav-cta {
+      padding: 0.5rem 1.4rem;
+      background: var(--gradient);
+      color: #fff !important;
+      -webkit-text-fill-color: #fff !important;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      font-family: 'Lexend', sans-serif;
+      transition: opacity 0.2s, transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 0 16px rgba(139,92,246,0.35);
+    }
+    .nav-cta:hover {
+      opacity: 0.88;
+      transform: translateY(-2px);
+      box-shadow: 0 0 28px rgba(139,92,246,0.55);
+    }
+    .nav-cta::after { display: none !important; }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 60vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 140px 5% 80px;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    /* Glow blobs — fixed so they cover the full page */
+    .hero-blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(90px);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .blob-1 {
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(139,92,246,0.16) 0%, transparent 70%);
+      top: -150px; left: -150px;
+      animation: float1 8s ease-in-out infinite;
+    }
+    .blob-2 {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(2,132,199,0.12) 0%, transparent 70%);
+      bottom: -100px; right: -100px;
+      animation: float2 10s ease-in-out infinite;
+    }
+
+    @keyframes float1 {
+      0%, 100% { transform: translate(0, 0); }
+      50%       { transform: translate(40px, 30px); }
+    }
+    @keyframes float2 {
+      0%, 100% { transform: translate(0, 0); }
+      50%       { transform: translate(-30px, -20px); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 760px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.82rem;
+      color: var(--primary-light);
+      background: rgba(139,92,246,0.08);
+      margin-bottom: 1.8rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    .badge-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--cyan);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.5; transform: scale(0.85); }
+    }
+
+    .hero h1 {
+      font-family: 'Lexend', sans-serif;
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.4rem;
+    }
+
+    .gradient-text {
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      font-size: 1.18rem;
+      color: var(--text-muted);
+      max-width: 580px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    /* ── MAIN CONTENT ── */
+    .page-content {
+      position: relative;
+      z-index: 1;
+      padding: 80px 5% 120px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* ── PILLAR CARDS ── */
+    .pillars-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+
+    .pillar-card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 3rem 3.5rem;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .pillar-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 60% 50% at var(--mx, 50%) var(--my, 50%), rgba(139,92,246,0.07), transparent 70%);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .pillar-card:hover::before { opacity: 1; }
+    .pillar-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 48px rgba(139,92,246,0.14);
+      border-color: rgba(139,92,246,0.38);
+    }
+
+    .pillar-card-inner { position: relative; z-index: 1; }
+
+    .pillar-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.6rem;
+      margin-bottom: 2rem;
+    }
+
+    .pillar-icon {
+      width: 60px; height: 60px;
+      flex-shrink: 0;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+      background: rgba(139,92,246,0.1);
+      border: 1px solid var(--border);
+    }
+
+    .pillar-icon.cyan-icon {
+      background: rgba(2,132,199,0.1);
+      border-color: rgba(2,132,199,0.28);
+    }
+
+    .pillar-icon.mixed-icon {
+      background: linear-gradient(135deg, rgba(139,92,246,0.12), rgba(2,132,199,0.12));
+      border-color: rgba(139,92,246,0.28);
+    }
+
+    .pillar-meta { flex: 1; }
+
+    .pillar-label {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .pillar-title {
+      font-family: 'Lexend', sans-serif;
+      font-size: clamp(1.7rem, 2.5vw, 2.3rem);
+      font-weight: 700;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.2;
+    }
+
+    .pillar-question {
+      font-size: 0.9rem;
+      color: var(--text-dim);
+      font-style: italic;
+      margin-top: 0.2rem;
+    }
+
+    .pillar-quote {
+      position: relative;
+      background: var(--bg-card2);
+      border-left: 3px solid;
+      border-image: var(--gradient) 1;
+      border-radius: 0 12px 12px 0;
+      padding: 1.5rem 2rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .pillar-quote p {
+      font-family: 'Lexend', sans-serif;
+      font-size: clamp(1.05rem, 1.5vw, 1.22rem);
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    .pillar-body {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      line-height: 1.75;
+    }
+
+    /* ── DIVIDER ── */
+    .pillar-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(139,92,246,0.25), transparent);
+      margin: 2rem 0;
+    }
+
+    /* ── VALUES SECTION ── */
+    .values-section {
+      margin-top: 4rem;
+    }
+
+    .section-header-inline {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.75rem;
+      color: var(--primary-light);
+      background: rgba(139,92,246,0.07);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: 'Lexend', sans-serif;
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 0.8rem;
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.4rem;
+    }
+
+    .value-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 1.8rem;
+      transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .value-card::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--gradient);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .value-card:hover {
+      border-color: var(--border);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 32px rgba(139,92,246,0.1);
+    }
+    .value-card:hover::after { opacity: 1; }
+
+    .value-name {
+      font-family: 'Lexend', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .value-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ── CLOSING TAGLINE ── */
+    .tagline-bar {
+      margin-top: 5rem;
+      padding: 2.5rem 3rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tagline-bar::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 60% 80% at 50% 50%, rgba(139,92,246,0.07), transparent 70%);
+      pointer-events: none;
+    }
+
+    .tagline-bar p {
+      font-family: 'Lexend', sans-serif;
+      font-size: clamp(1.1rem, 2vw, 1.4rem);
+      font-weight: 600;
+      position: relative;
+    }
+
+    .tagline-bar span {
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ── FOOTER ── */
+    .back-cta {
+      display: flex;
+      justify-content: center;
+      margin-top: 3rem;
+    }
+
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.75rem 2rem;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: border-color 0.25s, color 0.25s, background 0.25s;
+      font-family: 'Source Sans 3', sans-serif;
+    }
+    .btn-back:hover {
+      border-color: rgba(139,92,246,0.5);
+      color: var(--primary-light);
+      background: rgba(139,92,246,0.06);
+    }
+
+    /* ── STACKING — lift above noise overlay ── */
+    section, main {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── ANIMATIONS ── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .pillar-card { padding: 2rem 1.6rem; }
+      .pillar-header { flex-direction: column; gap: 1rem; }
+      .tagline-bar { padding: 2rem 1.5rem; }
+      .page-content { padding: 60px 5% 80px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="index.html" class="nav-logo">
+      <svg class="nav-logo-mark" width="26" height="30" viewBox="0 0 26 30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="lg-nav" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#8B5CF6"/>
+            <stop offset="100%" stop-color="#0EA5E9"/>
+          </linearGradient>
+        </defs>
+        <polygon points="13,1 25,7.5 25,22.5 13,29 1,22.5 1,7.5" fill="url(#lg-nav)"/>
+        <text x="13" y="15.5" text-anchor="middle" dominant-baseline="central"
+              font-family="Lexend, sans-serif" font-weight="700" font-size="12" fill="white">C</text>
+      </svg>
+      Cognitiva<span> Technologies</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="cognitiva-identidad.html" class="active">Identidad</a></li>
+      <li><a href="index.html#servicios">Servicios</a></li>
+      <li><a href="index.html#agentes">Agentes IA</a></li>
+      <li><a href="index.html#proceso">Proceso</a></li>
+      <li><a href="index.html#" class="nav-cta">Agendar Llamada</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-blob blob-1"></div>
+    <div class="hero-blob blob-2"></div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Identidad Corporativa
+      </div>
+
+      <h1>Quiénes somos<br /><span class="gradient-text">y hacia dónde vamos</span></h1>
+      <p>Los tres pilares que definen nuestra razón de existir, lo que construimos cada día y el futuro que queremos liderar.</p>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <main class="page-content">
+    <div class="pillars-grid">
+
+      <!-- PROPÓSITO -->
+      <article class="pillar-card fade-up">
+        <div class="pillar-card-inner">
+          <div class="pillar-header">
+            <div class="pillar-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="url(#ig-purple)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="ig-purple" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#8B5CF6"/><stop offset="100%" stop-color="#0EA5E9"/></linearGradient></defs><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+          </div>
+            <div class="pillar-meta">
+              <span class="pillar-label">¿Por qué existimos?</span>
+              <h2 class="pillar-title">Propósito</h2>
+              <p class="pillar-question">La razón fundamental de nuestra existencia</p>
+            </div>
+          </div>
+
+          <div class="pillar-quote">
+            <p>Existimos para transformar la forma en que las organizaciones piensan, deciden y evolucionan — convirtiendo la tecnología en su ventaja competitiva más poderosa.</p>
+          </div>
+
+          <div class="pillar-divider"></div>
+
+          <p class="pillar-body">
+            Creemos que la tecnología no es un fin, sino el catalizador que libera el potencial humano y organizacional. Cada empresa tiene la capacidad de reinventarse; <strong style="color: var(--text)">Cognitiva existe para hacer que eso ocurra.</strong>
+          </p>
+        </div>
+      </article>
+
+      <!-- VISIÓN -->
+      <article class="pillar-card fade-up">
+        <div class="pillar-card-inner">
+          <div class="pillar-header">
+            <div class="pillar-icon cyan-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="url(#ig-cyan)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="ig-cyan" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0284C7"/><stop offset="100%" stop-color="#0EA5E9"/></linearGradient></defs><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
+            <div class="pillar-meta">
+              <span class="pillar-label">¿A dónde vamos?</span>
+              <h2 class="pillar-title">Visión</h2>
+              <p class="pillar-question">El futuro que nos comprometemos a construir</p>
+            </div>
+          </div>
+
+          <div class="pillar-quote">
+            <p>Ser la consultora tecnológica de referencia en Latinoamérica que lidera la redefinición de industrias a través de la inteligencia, la innovación y la ejecución de alto impacto.</p>
+          </div>
+
+          <div class="pillar-divider"></div>
+
+          <p class="pillar-body">
+            Para 2030, Cognitiva habrá acompañado a más de 500 organizaciones en su transformación digital, posicionándose como el socio estratégico que <strong style="color: var(--text)">convierte la disrupción en oportunidad.</strong>
+          </p>
+        </div>
+      </article>
+
+      <!-- MISIÓN -->
+      <article class="pillar-card fade-up">
+        <div class="pillar-card-inner">
+          <div class="pillar-header">
+            <div class="pillar-icon mixed-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="url(#ig-mixed)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="ig-mixed" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#8B5CF6"/><stop offset="100%" stop-color="#0EA5E9"/></linearGradient></defs><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </div>
+            <div class="pillar-meta">
+              <span class="pillar-label">¿Qué hacemos y cómo lo hacemos?</span>
+              <h2 class="pillar-title">Misión</h2>
+              <p class="pillar-question">Nuestro compromiso operativo con cada cliente</p>
+            </div>
+          </div>
+
+          <div class="pillar-quote">
+            <p>Diseñamos e implementamos estrategias tecnológicas de vanguardia que desbloquean el crecimiento, optimizan operaciones y crean ventajas diferenciales — con rigor técnico, visión estratégica y resultados medibles.</p>
+          </div>
+
+          <div class="pillar-divider"></div>
+
+          <p class="pillar-body">
+            Combinamos consultoría estratégica, arquitectura de soluciones y ejecución ágil para llevar a las organizaciones del punto donde están al punto donde <strong style="color: var(--text)">necesitan estar.</strong>
+          </p>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- VALUES -->
+    <div class="values-section fade-up">
+      <div class="section-header-inline">
+        <div class="section-tag">Cultura</div>
+        <h2 class="section-title">Valores que <span class="gradient-text">sustentan todo</span></h2>
+        <p class="section-subtitle">Los principios que guían cada decisión, cada solución y cada relación.</p>
+      </div>
+
+      <div class="values-grid">
+        <div class="value-card">
+          <div class="value-name">Cognición profunda</div>
+          <p class="value-desc">Pensamos antes de actuar. Cada solución nace de un diagnóstico riguroso del contexto real del cliente.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-name">Impacto sobre ruido</div>
+          <p class="value-desc">No prometemos tecnología; entregamos transformación verificable con métricas claras de valor.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-name">Audacia responsable</div>
+          <p class="value-desc">Innovamos sin miedo, pero con criterio, ética y responsabilidad hacia el cliente y su equipo.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-name">Co-creación</div>
+          <p class="value-desc">Construimos con nuestros clientes, no para ellos. El conocimiento del negocio + nuestra expertise = resultados extraordinarios.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-name">Evolución continua</div>
+          <p class="value-desc">Lo que funciona hoy puede quedar obsoleto mañana. Nos anticipamos, aprendemos y mejoramos constantemente.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAGLINE -->
+    <div class="tagline-bar fade-up">
+      <p>
+        <span>Cognitiva —</span>&nbsp;Donde la inteligencia se convierte en acción.
+      </p>
+    </div>
+
+    <!-- BACK CTA -->
+    <div class="back-cta fade-up">
+      <a href="index.html" class="btn-back">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 12H5M12 19l-7-7 7-7"/>
+        </svg>
+        Volver al sitio principal
+      </a>
+    </div>
+
+  </main>
+
+  <script>
+    // ── Scroll-triggered fade-up
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 120);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    // ── Card parallax glow on mousemove
+    document.querySelectorAll('.pillar-card').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const rect = card.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * 100;
+        const y = ((e.clientY - rect.top) / rect.height) * 100;
+        card.style.setProperty('--mx', x + '%');
+        card.style.setProperty('--my', y + '%');
+      });
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,3037 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cognitiva Technologies V2 — IA & Automatización para Pymes</title>
+  <meta name="description" content="Consultora de automatización e inteligencia artificial para pymes. Agentes IA, automatización de procesos, consultoría BA y transformación digital." />
+  <meta property="og:title" content="Cognitiva Technologies — IA & Automatización para Pymes" />
+  <meta property="og:description" content="Transformamos tus procesos con IA. Automatización, agentes inteligentes y consultoría digital para pymes." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- reCAPTCHA v3 — reemplaza YOUR_SITE_KEY con la clave pública de Google reCAPTCHA -->
+  <script src="https://www.google.com/recaptcha/api.js?render=YOUR_RECAPTCHA_SITE_KEY" async defer></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary: #8B5CF6;
+      --primary-light: #C4B5FD;
+      --cyan: #0284C7;
+      --cyan-dark: #0284C7;
+      --bg: #080B12;
+      --bg-card: #0F1420;
+      --bg-card2: #141927;
+      --border: rgba(139,92,246,0.22);
+      --border-subtle: rgba(255,255,255,0.05);
+      --text: #F0F4FF;
+      --text-muted: #8892B0;
+      --text-dim: #4A5568;
+      --gradient: linear-gradient(135deg, #8B5CF6 0%, #0EA5E9 100%);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Source Sans 3', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 0 5%;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #060810;
+      border-bottom: 1px solid var(--border-subtle);
+      transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .nav-logo {
+      font-family: 'Lexend', sans-serif;
+      font-weight: 700;
+      font-size: 1.4rem;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .nav-logo span { font-weight: 300; }
+
+    .nav-logo-mark { flex-shrink: 0; display: block; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 1.0rem;
+      font-weight: bolder;
+      letter-spacing: 0.02em;
+      position: relative;
+      /* Gradient text — igual que "Inteligencia Artificial" */
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      transition: opacity 0.25s;
+    }
+
+    .nav-links a:not(.nav-cta)::after {
+      content: '';
+      position: absolute;
+      left: 0; bottom: -3px;
+      width: 0; height: 1.5px;
+      background: var(--gradient);
+      border-radius: 999px;
+      transition: width 0.325s ease;
+    }
+
+    .nav-links a:not(.nav-cta):hover { opacity: 0.8; }
+    .nav-links a:not(.nav-cta):hover::after { width: 100%; }
+
+    .nav-cta {
+      padding: 0.5rem 1.4rem;
+      background: var(--gradient);
+      color: #ffffff;
+      -webkit-text-fill-color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      font-family: 'Lexend', sans-serif;
+      transition: opacity 0.2s, transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+      text-decoration: none;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 16px rgba(139,92,246,0.35);
+    }
+    .nav-cta:hover {
+      opacity: 0.88;
+      transform: translateY(-2px);
+      box-shadow: 0 0 28px rgba(139,92,246,0.55);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 5% 80px;
+      overflow: hidden;
+      background: #0D1117;
+      isolation: isolate;
+    }
+
+    /* Shader canvas background */
+    #shader-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.55;
+    }
+
+    #shader-canvas canvas {
+      width: 100% !important;
+      height: 100% !important;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 860px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.82rem;
+      color: var(--primary-light);
+      background: rgba(139,92,246,0.08);
+      margin-bottom: 1.8rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    .badge-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--cyan);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    .hero h1 {
+      font-family: 'Lexend', sans-serif;
+      font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.4rem;
+    }
+
+    .hero h1 .gradient-text {
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: var(--text-muted);
+      max-width: 580px;
+      margin: 0 auto 2.5rem;
+      font-weight: 300;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 2rem;
+      background: #111827;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: color 0.3s, transform 0.2s, box-shadow 0.2s;
+      font-family: 'Lexend', sans-serif;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary:hover {
+      color: #67e8f9;
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 2rem;
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+      font-family: 'Source Sans 3', sans-serif;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--primary);
+      color: var(--text);
+    }
+
+    /* ── METRICS STRIP ── */
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--border-subtle);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .metric-item {
+      background: var(--bg);
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .metric-number {
+      font-family: 'Lexend', sans-serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+      margin-bottom: 0.4rem;
+    }
+
+    .metric-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    /* ── SECTION BASE ── */
+    section {
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 1.8rem;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.9rem;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: 'Lexend', sans-serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 560px;
+      margin: 0 auto;
+      font-weight: 300;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 5%;
+    }
+
+    /* ── SERVICES / FEATURE CAROUSEL ── */
+    .services {
+      padding: 60px 5% 80px;
+    }
+
+    .fc-wrapper { width: 100%; max-width: 1055px; margin: 0 auto; }
+
+    .fc-container {
+      position: relative;
+      overflow: hidden;
+      border-radius: 40px;
+      display: flex;
+      min-height: 520px;
+      border: 1px solid transparent;
+      background:
+        linear-gradient(var(--bg-card), var(--bg-card)) padding-box,
+        linear-gradient(135deg, rgba(139,92,246,0.18) 0%, rgba(14,165,233,0.18) 100%) border-box;
+      transition: background 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .fc-container:hover {
+      background:
+        linear-gradient(var(--bg-card), var(--bg-card)) padding-box,
+        linear-gradient(135deg, #8B5CF6 0%, #0EA5E9 100%) border-box;
+      box-shadow:
+        0 0 0 1px rgba(139,92,246,0.9),
+        0 0 12px rgba(139,92,246,0.65),
+        0 0 28px rgba(139,92,246,0.40),
+        0 0 55px rgba(14,165,233,0.30),
+        0 0 90px rgba(14,165,233,0.15);
+    }
+
+    /* LEFT PANEL */
+    .fc-left {
+      width: 28%;
+      position: relative;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      overflow: hidden;
+      padding: 0 1.4rem;
+      background: #0F1420;
+    }
+
+    .fc-left::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 60% 50%, rgba(139,92,246,0.25) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .fc-fade {
+      position: absolute;
+      inset-x: 0;
+      height: 90px;
+      z-index: 4;
+      pointer-events: none;
+    }
+    .fc-fade-top    { top: 0;    background: linear-gradient(to bottom, #0F1420, transparent); }
+    .fc-fade-bottom { bottom: 0; background: linear-gradient(to top,   #0F1420, transparent); }
+
+    .fc-chips-track {
+      position: relative;
+      width: 100%;
+      height: 65px;
+      display: flex;
+      align-items: center;
+      z-index: 3;
+    }
+
+    .fc-chip {
+      position: absolute;
+      left: 0;
+      height: 65px;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      transition: transform 0.55s cubic-bezier(0.34, 1.3, 0.64, 1),
+                  opacity 0.4s ease;
+      will-change: transform, opacity;
+    }
+
+    .fc-chip-inner {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: background 0.35s, color 0.35s, box-shadow 0.35s;
+      white-space: nowrap;
+      font-size: 0.70rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-family: 'Lexend', sans-serif;
+    }
+
+    /* Active chip: gradient border + white bg */
+    .fc-chip.fc-active .fc-chip-inner {
+      background:
+        linear-gradient(white, white) padding-box,
+        linear-gradient(135deg, #8B5CF6 0%, #0EA5E9 100%) border-box;
+      color: #8B5CF6;
+      box-shadow: 0 0 14px rgba(139,92,246,0.3), 0 0 28px rgba(14,165,233,0.15);
+    }
+
+    /* Inactive chip: subtle border */
+    .fc-chip:not(.fc-active) .fc-chip-inner {
+      background:
+        linear-gradient(transparent, transparent) padding-box,
+        linear-gradient(135deg, rgba(255,255,255,0.12), rgba(255,255,255,0.12)) border-box;
+      color: rgba(255,255,255,0.5);
+    }
+
+    /* Inactive chip hover: gradient border appears */
+    .fc-chip:not(.fc-active):hover .fc-chip-inner {
+      background:
+        linear-gradient(rgba(139,92,246,0.08), rgba(139,92,246,0.08)) padding-box,
+        linear-gradient(135deg, #8B5CF6 0%, #0EA5E9 100%) border-box;
+      color: rgba(255,255,255,0.9);
+      box-shadow: 0 0 10px rgba(139,92,246,0.2), 0 0 20px rgba(14,165,233,0.1);
+    }
+
+    .fc-chip-icon { width: 17px; height: 17px; flex-shrink: 0; fill: none; stroke-width: 1.5; }
+    .fc-chip.fc-active    .fc-chip-icon { stroke: #8B5CF6; }
+    .fc-chip:not(.fc-active) .fc-chip-icon { stroke: rgba(255,255,255,0.38); }
+
+    /* RIGHT PANEL */
+    .fc-right {
+      flex: 1;
+      position: relative;
+      background: var(--bg-card);
+      border-left: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 2rem;
+      overflow: hidden;
+    }
+
+    .fc-cards-area {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      aspect-ratio: 4/5;
+    }
+
+    .fc-card {
+      position: absolute;
+      inset: 0;
+      border-radius: 26px;
+      overflow: hidden;
+      border: 4px solid transparent;
+      background: var(--bg) padding-box,
+                  linear-gradient(135deg, rgba(139,92,246,0.15), rgba(14,165,233,0.15)) border-box;
+      transform-origin: center;
+      transition: transform 0.5s cubic-bezier(0.34, 1.2, 0.64, 1),
+                  opacity 0.4s ease,
+                  background 0.4s ease,
+                  box-shadow 0.4s ease;
+      will-change: transform, opacity;
+    }
+
+    .fc-card.fc-active {
+      background: var(--bg) padding-box,
+                  linear-gradient(135deg, #8B5CF6 0%, #0EA5E9 100%) border-box;
+      box-shadow:
+        0 0 0 1px transparent,
+        0 0 20px rgba(139,92,246,0.35),
+        0 0 40px rgba(14,165,233,0.18);
+    }
+
+    .fc-card iframe {
+      width: 100%; height: 100%;
+      border: none;
+      display: block;
+      pointer-events: none;
+      transition: filter 0.5s ease;
+      overflow: hidden;
+      scrollbar-width: none;
+    }
+    .fc-card iframe::-webkit-scrollbar { display: none; }
+
+    /* Shift iframe content up for cards where the source HTML shows a title label */
+    .fc-card-shift iframe {
+      height: 118%;
+      transform: translateY(-14%);
+      transform-origin: top center;
+    }
+
+    .fc-card.fc-active iframe { filter: none; }
+    .fc-card:not(.fc-active) iframe { filter: grayscale(1) blur(2px) brightness(0.7); }
+
+    .fc-card-overlay {
+      position: absolute;
+      inset-x: 0; bottom: 0;
+      padding: 6rem 1.5rem 1.5rem;
+      background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.35) 60%, transparent 100%);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+      pointer-events: none;
+    }
+
+    .fc-card.fc-active .fc-card-overlay { opacity: 1; transform: translateY(0); }
+
+    .fc-card-num {
+      display: inline-block;
+      background: var(--bg);
+      color: var(--text);
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      margin-bottom: 8px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .fc-card-desc {
+      color: white;
+      font-size: 1.05rem;
+      font-family: 'Lexend', sans-serif;
+      font-weight: 500;
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+    }
+
+    .fc-card-live {
+      position: absolute;
+      top: 16px; left: 16px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .fc-card.fc-active .fc-card-live { opacity: 1; }
+
+    .fc-live-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: white;
+      box-shadow: 0 0 7px white;
+    }
+
+    .fc-live-text {
+      color: rgba(255,255,255,0.7);
+      font-size: 0.62rem;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      font-family: monospace;
+    }
+
+    /* ── HOW IT WORKS ── */
+    .how-it-works {
+      padding: 100px 5%;
+      background: var(--bg-card);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      position: relative;
+    }
+
+    .steps-grid::before {
+      content: '';
+      position: absolute;
+      top: 30px;
+      left: 12.5%;
+      right: 12.5%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--primary), var(--cyan), transparent);
+    }
+
+    .step {
+      text-align: center;
+      position: relative;
+    }
+
+    .step-number {
+      width: 60px; height: 60px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Lexend', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--primary-light);
+      margin: 0 auto 1.2rem;
+    }
+
+    .step h3 {
+      font-family: 'Lexend', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .step p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* ── AGENTS ── */
+    .agents {
+      padding: 100px 5%;
+    }
+
+    /* ── AGENTS AWS-STYLE TAB CAROUSEL ── */
+    .agents-tabs-layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 3rem;
+      align-items: start;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* Left: tab list */
+    .agents-tab-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .agents-tab-item {
+      padding: 1.1rem 1.2rem;
+      border-left: 2px solid var(--border-subtle);
+      cursor: pointer;
+      transition: border-color 0.25s;
+      user-select: none;
+    }
+
+    .agents-tab-item:hover { border-left-color: var(--primary-light); }
+
+    .agents-tab-item.atab-active {
+      border-left-color: var(--primary);
+    }
+
+    .agents-tab-item h4 {
+      font-family: 'Lexend', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: color 0.25s;
+      margin-bottom: 0.6rem;
+    }
+
+    .agents-tab-item.atab-active h4 { color: var(--text); }
+    .agents-tab-item:hover h4 { color: var(--text); }
+
+    /* Progress bar */
+    .atab-progress {
+      height: 2px;
+      background: var(--border-subtle);
+      border-radius: 1px;
+      overflow: hidden;
+    }
+
+    .atab-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--cyan));
+      border-radius: 1px;
+    }
+
+    .agents-tab-item.atab-active .atab-progress-bar {
+      animation: atab-fill 4s linear forwards;
+    }
+
+    @keyframes atab-fill {
+      from { width: 0%; }
+      to   { width: 100%; }
+    }
+
+    /* Right: content panel */
+    .agents-content-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 2.8rem;
+      min-height: 320px;
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: opacity 0.3s ease;
+    }
+
+    .agents-content-panel::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 80% 50%, rgba(139,92,246,0.06) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .agent-card {
+      display: none;
+    }
+
+    .acp-avatar {
+      width: 90px; height: 90px;
+      border-radius: 50%;
+      background: var(--gradient);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .acp-avatar svg { width: 40px; height: 40px; stroke: white; fill: none; stroke-width: 1.5; }
+
+    .acp-body { flex: 1; }
+
+    .acp-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 0.7rem;
+    }
+
+    .acp-body h3 {
+      font-family: 'Lexend', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.8rem;
+      color: var(--text);
+    }
+
+    .acp-body p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 1.2rem;
+    }
+
+    .acp-features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .acp-feature {
+      padding: 0.3rem 0.8rem;
+      background: rgba(139,92,246,0.08);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.78rem;
+      color: var(--primary-light);
+      font-weight: 500;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .agents-tabs-layout {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+      .agents-tab-list {
+        flex-direction: row;
+        overflow-x: auto;
+        border-left: none;
+        border-bottom: 2px solid var(--border-subtle);
+        scrollbar-width: none;
+      }
+      .agents-tab-list::-webkit-scrollbar { display: none; }
+      .agents-tab-item {
+        border-left: none;
+        border-bottom: 2px solid transparent;
+        margin-bottom: -2px;
+        white-space: nowrap;
+        padding: 0.8rem 1rem;
+      }
+      .agents-tab-item.atab-active { border-bottom-color: var(--primary); }
+      .atab-progress { display: none; }
+    }
+
+    .agent-avatar {
+      width: 60px; height: 60px;
+      border-radius: 50%;
+      background: var(--gradient);
+      margin: 0 auto 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .agent-avatar svg { width: 28px; height: 28px; stroke: white; fill: none; }
+
+    .agent-card h3 {
+      font-family: 'Lexend', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+    .agent-card p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* ── TESTIMONIALS / TRUST ── */
+    .trust {
+      padding: 100px 5%;
+      background: var(--bg-card);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .trust-card {
+      background: var(--bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 2rem;
+    }
+
+    .trust-stars {
+      display: flex;
+      gap: 3px;
+      margin-bottom: 1rem;
+    }
+
+    .star {
+      width: 16px; height: 16px;
+      fill: #F59E0B;
+    }
+
+    .trust-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 1.2rem;
+      font-style: italic;
+    }
+
+    .trust-author {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .author-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: var(--gradient);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Lexend', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: white;
+    }
+
+    .author-info strong {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      font-family: 'Lexend', sans-serif;
+    }
+
+    .author-info span {
+      font-size: 0.78rem;
+      color: var(--text-dim);
+    }
+
+    /* ── CTA FINAL ── */
+    .cta-final {
+      padding: 120px 5%;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, var(--bg) 0%, #0C0F1C 100%);
+    }
+
+    /* Replaced blob with a wide, soft, uniform vignette */
+    .cta-final-glow {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 50%, rgba(139,92,246,0.09) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .cta-final-content {
+      position: relative;
+      z-index: 2;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .cta-final h2 {
+      font-family: 'Lexend', sans-serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.2rem;
+      line-height: 1.15;
+    }
+
+    .cta-final p {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin-bottom: 2.5rem;
+      font-weight: 300;
+    }
+
+    .cta-form {
+      display: flex;
+      gap: 0.8rem;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .cta-form input {
+      flex: 1;
+      padding: 0.85rem 1.2rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      color: var(--text);
+      font-size: 0.9rem;
+      font-family: 'Source Sans 3', sans-serif;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .cta-form input:focus { border-color: var(--primary); }
+    .cta-form input::placeholder { color: var(--text-dim); }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 3rem 5%;
+      background: #0D1117;
+      border-top: 1px solid rgba(255,255,255,0.04);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      isolation: isolate;
+    }
+
+    .footer-logo {
+      font-family: 'Lexend', sans-serif;
+      font-weight: 700;
+      font-size: 1.2rem;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    footer p {
+      font-size: 0.82rem;
+      color: var(--text-dim);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .footer-links a {
+      font-size: 0.82rem;
+      color: var(--text-dim);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--text-muted); }
+
+    /* ── HOVER GLOW BUTTON ── */
+    .btn-glow-spot {
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.5;
+      transform: translate(-50%, -50%) scale(0);
+      background: radial-gradient(circle, #8B5CF6 10%, transparent 70%);
+      transition: transform 400ms ease-out;
+      will-change: transform;
+    }
+
+    .btn-primary:hover .btn-glow-spot {
+      transform: translate(-50%, -50%) scale(1.2);
+    }
+
+    .nav-cta .btn-glow-spot {
+      width: 100px;
+      height: 100px;
+    }
+
+    .nav-cta:hover .btn-glow-spot {
+      transform: translate(-50%, -50%) scale(1.2);
+    }
+
+    /* keep text/icon above glow */
+    .btn-primary > *:not(.btn-glow-spot),
+    .nav-cta > *:not(.btn-glow-spot) {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── LANG TOGGLE BUTTON ── */
+    .lang-toggle-btn {
+      background: none;
+      border: 1px solid rgba(139,92,246,0.35);
+      border-radius: 8px;
+      padding: 0 10px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      font-family: 'Lexend', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: border-color 0.2s, opacity 0.2s, background 0.2s;
+      /* Gradient text */
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-image: var(--gradient);
+    }
+    /* El SVG hereda stroke="currentColor" pero no puede usar gradient-clip, usar color fijo */
+    .lang-toggle-btn svg { color: #8B5CF6; -webkit-text-fill-color: initial; flex-shrink: 0; }
+    .lang-toggle-btn:hover { border-color: #8B5CF6; opacity: 0.8; background-color: rgba(139,92,246,0.06); }
+    [data-theme="light"] .lang-toggle-btn { border-color: rgba(139,92,246,0.35); }
+    [data-theme="light"] .lang-toggle-btn:hover { border-color: #8B5CF6; background-color: rgba(139,92,246,0.06); }
+
+    /* ── THEME TOGGLE BUTTON ── */
+    .theme-toggle-btn {
+      background: none;
+      border: 1px solid rgba(139,92,246,0.35);
+      border-radius: 8px;
+      width: 36px; height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #8B5CF6;
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+    }
+
+    .theme-toggle-btn:hover {
+      border-color: #0EA5E9;
+      color: #0EA5E9;
+      background: rgba(14,165,233,0.06);
+    }
+
+    #icon-sun  { display: none; }
+    #icon-moon { display: block; }
+
+    /* ── V2 SECTION BACKGROUNDS ── */
+
+    /* Servicios: fondo uniforme con velo difuminado */
+    .services {
+      position: relative;
+      isolation: isolate;
+    }
+    .services::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, var(--bg) 0%, #0C0E18 50%, var(--bg) 100%);
+      z-index: -1;
+    }
+
+    /* Agentes IA: fondo liso con transición suave */
+    .agents {
+      background: linear-gradient(180deg, var(--bg) 0%, #0A0C16 100%);
+    }
+
+    /* How it works: fondo sólido uniforme */
+    .how-it-works {
+      background: #0C0E18 !important;
+    }
+
+    /* Trust: fondo uniforme */
+    .trust {
+      background: #0A0C16 !important;
+    }
+
+    /* Trust card */
+    .trust-card {
+      background: #0F1420;
+    }
+
+    /* Metrics: fondo profundo */
+    /* Metrics: contenedor con fondo sólido como separador de 1px */
+    .metrics {
+      background: rgba(255,255,255,0.04);
+    }
+
+    /* metric-item: color plano puro sin herencia de gradientes */
+    .metric-item {
+      background: #0D1117;
+      isolation: isolate;
+    }
+
+    /* Número: color sólido en lugar de gradient-clip para evitar ruido visual */
+    .metric-item .metric-number {
+      background: none;
+      -webkit-text-fill-color: unset;
+      -webkit-background-clip: unset;
+      background-clip: unset;
+      color:  #a67ccb;
+    }
+
+    /* fc-left: ahora sin tinte violeta, igual al card */
+    .fc-left {
+      background: #0F1420 !important;
+    }
+    .fc-fade-top    { background: linear-gradient(to bottom, #0F1420, transparent) !important; }
+    .fc-fade-bottom { background: linear-gradient(to top,   #0F1420, transparent) !important; }
+
+    /* agents content panel */
+    .agents-content-panel {
+      background: #0F1420;
+    }
+
+    /* ── LIGHT MODE — Paleta Blue Lagoon ── */
+    body {
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    [data-theme="light"] {
+      /* Agua lechosa azul-hielo / neblina / cielo blanco frío */
+      --bg:            #EAF4FB;   /* azul-hielo claro */
+      --bg-card:       #F5FAFE;   /* blanco con velo azul */
+      --bg-card2:      #D9EDF8;   /* azul agua más profundo */
+      --border-subtle: rgba(100,175,215,0.22);
+      --border:        rgba(139,92,246,0.28);
+      --text:          #0E2233;   /* azul-marino profundo */
+      --text-muted:    #3D6278;   /* azul-gris niebla */
+      --text-dim:      #7AADC8;   /* agua desaturada */
+    }
+
+    [data-theme="light"] body { background: #EAF4FB; color: #0E2233; }
+
+    [data-theme="light"] nav {
+      /* Gloss: capa de cristal esmerilado con highlight superior */
+      background:
+        linear-gradient(
+          180deg,
+          rgba(255,255,255,0.72) 0%,
+          rgba(235,247,255,0.58) 100%
+        );
+      backdrop-filter: blur(18px) saturate(1.6);
+      -webkit-backdrop-filter: blur(18px) saturate(1.6);
+      border-bottom: 1px solid rgba(255,255,255,0.55);
+      /* Brillo tipo gloss en el borde superior */
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.90),
+        0 4px 24px rgba(100,175,215,0.12),
+        0 1px 0 rgba(100,175,215,0.18);
+    }
+
+
+    [data-theme="light"] .nav-links a:not(.nav-cta) {
+      color: #a67ccb;
+    }
+
+    [data-theme="light"] .nav-links a:not(.nav-cta):hover {
+      color: #C4B5FD;
+    }
+
+    [data-theme="light"] .theme-toggle-btn {
+      border-color: rgba(139,92,246,0.35);
+      color: #8B5CF6;
+    }
+
+    [data-theme="light"] .theme-toggle-btn:hover {
+      border-color: #0EA5E9;
+      color: #0EA5E9;
+      background: rgba(14,165,233,0.06);
+    }
+
+    [data-theme="light"] #icon-sun  { display: block; }
+    [data-theme="light"] #icon-moon { display: none;  }
+
+    /* Hero mantiene fondo oscuro en modo claro para que el shader sea visible */
+    [data-theme="light"] .hero {
+      background: #070B14;
+    }
+
+    /* Shader restaurado a opacidad original — el hero oscuro lo sostiene */
+    [data-theme="light"] #shader-canvas { opacity: 0.65; }
+
+    /* Hero */
+    [data-theme="light"] .hero-badge {
+      background: rgba(139,92,246,0.08);
+      border-color: rgba(139,92,246,0.2);
+      color: var(--primary-light);
+    }
+
+    [data-theme="light"] .hero h1 { color: #ffffff; }
+    [data-theme="light"] .hero p  { color: rgba(255,255,255,0.7); }
+
+    /* Metrics strip */
+    [data-theme="light"] .metrics {
+      background: #D4EAF6;
+      border-color: rgba(100,175,215,0.18);
+    }
+
+    [data-theme="light"] .metric-item {
+      background: #EAF4FB;
+    }
+
+    /* How it works */
+    [data-theme="light"] .how-it-works {
+      background: #D9EDF8;
+      border-color: rgba(100,175,215,0.18);
+    }
+
+    [data-theme="light"] .step-number {
+      background: #F5FAFE;
+      border-color: rgba(139,92,246,0.22);
+    }
+
+    [data-theme="light"] .step h3  { color: #0E2233; }
+    [data-theme="light"] .step p   { color: #3D6278; }
+
+    /* Agents */
+    [data-theme="light"] .agents { background: #EAF4FB; }
+
+    [data-theme="light"] .agent-card {
+      background: #F5FAFE;
+      border-color: rgba(100,175,215,0.22);
+    }
+
+    [data-theme="light"] .agent-card h3 { color: #0E2233; }
+    [data-theme="light"] .agent-card p  { color: #3D6278; }
+
+    /* Testimonios */
+    [data-theme="light"] .trust {
+      background: #D9EDF8;
+      border-color: rgba(100,175,215,0.18);
+    }
+
+    [data-theme="light"] .trust-card {
+      background: #F5FAFE;
+      border-color: rgba(100,175,215,0.22);
+    }
+
+    [data-theme="light"] .trust-card p       { color: #3D6278; }
+    [data-theme="light"] .author-info strong  { color: #0E2233; }
+    [data-theme="light"] .author-info span    { color: #7AADC8; }
+
+    /* CTA form */
+    [data-theme="light"] .cta-form input {
+      background: #F5FAFE;
+      border-color: rgba(100,175,215,0.3);
+      color: #0E2233;
+    }
+
+    [data-theme="light"] .cta-form input::placeholder { color: #7AADC8; }
+
+    /* Footer */
+    [data-theme="light"] footer {
+      background: #D4EAF6;
+      border-top-color: rgba(100,175,215,0.22);
+    }
+
+    [data-theme="light"] footer p         { color: #7AADC8; }
+    [data-theme="light"] .footer-links a  { color: #7AADC8; }
+    [data-theme="light"] .footer-logo     { color: #0E2233; }
+
+    /* Feature carousel */
+    [data-theme="light"] .fc-right { background: #F5FAFE; }
+
+    [data-theme="light"] .fc-left {
+      background: #1B3A52;  /* azul laguna profundo */
+    }
+
+    [data-theme="light"] .fc-fade-top    { background: linear-gradient(to bottom, #1B3A52, transparent); }
+    [data-theme="light"] .fc-fade-bottom { background: linear-gradient(to top,   #1B3A52, transparent); }
+
+    [data-theme="light"] .fc-card {
+      border-color: #EAF4FB;
+      background: #EAF4FB;
+    }
+
+    [data-theme="light"] .fc-card-num { background: #F5FAFE; color: #0E2233; }
+
+    /* Section headers */
+    [data-theme="light"] .section-title    { color: #0E2233; }
+    [data-theme="light"] .section-subtitle { color: #3D6278; }
+
+    /* Service tags */
+    [data-theme="light"] .service-tag {
+      background: rgba(61,143,181,0.08);
+      border-color: rgba(61,143,181,0.2);
+      color: #3D8FB5;
+    }
+
+    /* V2 — overrides específicos para modo luz */
+
+    /* Hero oscuro mantenido (igual que V1) */
+    [data-theme="light"] .hero {
+      background: #080B12 !important;
+    }
+
+    /* Secciones V2 con fondos lineares → reemplazar por Blue Lagoon */
+    [data-theme="light"] .services::before {
+      background: linear-gradient(180deg, #EAF4FB 0%, #D9EDF8 50%, #EAF4FB 100%);
+    }
+
+    [data-theme="light"] .agents {
+      background: linear-gradient(180deg, #EAF4FB 0%, #D4EAF6 100%) !important;
+    }
+
+    [data-theme="light"] .how-it-works {
+      background: #D9EDF8 !important;
+    }
+
+    [data-theme="light"] .trust {
+      background: #D4EAF6 !important;
+    }
+
+    /* Footer V2: sólido en light mode → Blue Lagoon */
+    [data-theme="light"] footer {
+      background: #D4EAF6 !important;
+      border-top-color: rgba(100,175,215,0.22) !important;
+      isolation: auto;
+    }
+
+    [data-theme="light"] footer p        { color: #7AADC8; }
+    [data-theme="light"] .footer-links a { color: #7AADC8; }
+
+    /* metric-item V2: fondo + número en light mode */
+    [data-theme="light"] .metric-item {
+      background: #EAF4FB !important;
+      isolation: auto;
+    }
+
+    [data-theme="light"] .metric-item .metric-number {
+      color: #1B3A52;
+    }
+
+    /* Agents tab list en light mode */
+    [data-theme="light"] .agents-tab-item h4       { color: #3D6278; }
+    [data-theme="light"] .agents-tab-item.atab-active h4 { color: #0E2233; }
+    [data-theme="light"] .agents-content-panel {
+      background: #F5FAFE;
+      border-color: rgba(100,175,215,0.22);
+    }
+
+    [data-theme="light"] .acp-body h3   { color: #0E2233; }
+    [data-theme="light"] .acp-body p    { color: #3D6278; }
+    [data-theme="light"] .acp-feature   { color: #1B3A52; background: rgba(61,143,181,0.08); border-color: rgba(61,143,181,0.2); }
+
+    /* Agents tab progress bar */
+    [data-theme="light"] .atab-progress {
+      background: rgba(100,175,215,0.2);
+    }
+
+    /* fc-left light mode */
+    [data-theme="light"] .fc-left {
+      background: #1B3A52 !important;
+    }
+
+    [data-theme="light"] .fc-fade-top    { background: linear-gradient(to bottom, #1B3A52, transparent) !important; }
+    [data-theme="light"] .fc-fade-bottom { background: linear-gradient(to top,   #1B3A52, transparent) !important; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .fc-container { border-radius: 24px; min-height: auto; flex-direction: column; }
+      .fc-left { width: 100%; min-height: 200px; padding: 2rem; }
+      .fc-right { border-left: none; border-top: 1px solid var(--border-subtle); }
+      .fc-cards-area { max-width: 340px; }
+      .steps-grid { grid-template-columns: repeat(2, 1fr); }
+      .steps-grid::before { display: none; }
+      .trust-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .metrics { grid-template-columns: repeat(2, 1fr); }
+      .fc-left { min-height: 180px; }
+      .trust-grid { grid-template-columns: 1fr; }
+      .steps-grid { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 1.5rem; text-align: center; }
+      .cta-form { flex-direction: column; }
+    }
+
+    @media (max-width: 375px) {
+      .metrics { grid-template-columns: 1fr; }
+      .hero-actions { flex-direction: column; align-items: center; }
+    }
+
+    /* ── MODAL BACKDROP ── */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(8,11,18,0.84);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    .modal-backdrop.modal-open  { display: flex; }
+    .modal-backdrop.modal-visible { opacity: 1; }
+
+    /* ── MODAL BOX ── */
+    .modal-box {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      box-shadow: 0 0 40px rgba(139,92,246,0.18), 0 24px 64px rgba(0,0,0,0.55);
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 2.625rem 2.5rem 2.25rem;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(139,92,246,0.3) transparent;
+      transform: translateY(18px) scale(0.98);
+      transition: transform 0.32s cubic-bezier(0.34,1.52,0.64,1);
+    }
+    .modal-box::-webkit-scrollbar { width: 4px; }
+    .modal-box::-webkit-scrollbar-track { background: transparent; }
+    .modal-box::-webkit-scrollbar-thumb { background: rgba(139,92,246,0.28); border-radius: 4px; }
+    .modal-backdrop.modal-visible .modal-box { transform: translateY(0) scale(1); }
+
+    /* ── MODAL CLOSE ── */
+    .modal-close {
+      position: absolute;
+      top: 1.25rem; right: 1.25rem;
+      width: 36px; height: 36px;
+      border: 1px solid var(--border-subtle);
+      border-radius: 50%;
+      background: rgba(255,255,255,0.04);
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.18s, color 0.18s, border-color 0.18s;
+      flex-shrink: 0;
+    }
+    .modal-close:hover {
+      background: rgba(248,113,113,0.1);
+      color: #F87171;
+      border-color: rgba(248,113,113,0.28);
+    }
+
+    /* ── MODAL HEADER ── */
+    .modal-header { margin-bottom: 2rem; padding-right: 1.5rem; }
+    .modal-eyebrow {
+      font-family: 'Lexend', sans-serif;
+      font-size: 0.6875rem; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--primary-light);
+      margin-bottom: 0.5rem;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .modal-eyebrow::before {
+      content: ''; display: block;
+      width: 18px; height: 2px;
+      background: var(--gradient); border-radius: 2px; flex-shrink: 0;
+    }
+    .modal-title {
+      font-family: 'Lexend', sans-serif;
+      font-size: 1.625rem; font-weight: 700;
+      letter-spacing: -0.025em; line-height: 1.2;
+      color: var(--text); margin-bottom: 0.5rem;
+    }
+    .modal-subtitle {
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 0.9375rem; color: var(--text-muted); line-height: 1.65;
+    }
+
+    /* ── FORM ── */
+    .contact-form { display: flex; flex-direction: column; gap: 0; }
+    .form-group { margin-bottom: 1.125rem; }
+    .form-label {
+      display: flex; align-items: center; gap: 0.25rem;
+      font-family: 'Lexend', sans-serif;
+      font-size: 0.75rem; font-weight: 500;
+      letter-spacing: 0.055em; text-transform: uppercase;
+      color: var(--text-muted); margin-bottom: 0.5rem;
+    }
+    .required { color: var(--primary); font-size: 0.875rem; line-height: 1; }
+
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      background: var(--bg-card2);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      color: var(--text);
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 0.9375rem;
+      padding: 0.8125rem 1rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+      -webkit-appearance: none; appearance: none;
+    }
+    .form-input::placeholder, .form-textarea::placeholder { color: var(--text-dim); }
+    .form-input:hover, .form-select:hover, .form-textarea:hover { border-color: rgba(139,92,246,0.18); }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(139,92,246,0.14);
+      background: rgba(20,25,39,0.9);
+    }
+    .form-input.is-error, .form-textarea.is-error {
+      border-color: rgba(248,113,113,0.6);
+      box-shadow: 0 0 0 3px rgba(248,113,113,0.1);
+    }
+    .form-input.is-valid, .form-textarea.is-valid { border-color: rgba(52,211,153,0.35); }
+    .form-textarea { min-height: 108px; resize: vertical; line-height: 1.65; }
+
+    .field-error {
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 0.8125rem; color: #F87171;
+      margin-top: 0.375rem;
+      display: none; align-items: center; gap: 0.3rem;
+    }
+    .field-error.visible { display: flex; }
+
+    /* ── PRIVACY ── */
+    .privacy-block {
+      margin: 1.25rem 0 1.625rem;
+      padding: 1.125rem 1.25rem;
+      background: rgba(139,92,246,0.05);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .privacy-block.is-error {
+      border-color: rgba(248,113,113,0.38);
+      background: rgba(248,113,113,0.04);
+    }
+    .privacy-label { display: flex; align-items: flex-start; gap: 0.875rem; cursor: pointer; user-select: none; }
+    .privacy-checkbox-input {
+      position: absolute; width: 1px; height: 1px;
+      opacity: 0.001; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap;
+    }
+    .privacy-checkmark {
+      flex-shrink: 0; width: 20px; height: 20px;
+      border: 2px solid rgba(139,92,246,0.38);
+      border-radius: 6px; background: var(--bg-card2);
+      display: flex; align-items: center; justify-content: center;
+      margin-top: 1px; transition: background 0.2s, border-color 0.2s;
+    }
+    .privacy-checkmark svg { opacity: 0; transform: scale(0.5); transition: opacity 0.15s, transform 0.22s cubic-bezier(0.34,1.56,0.64,1); }
+    .privacy-checkbox-input:checked + .privacy-checkmark { background: var(--primary); border-color: var(--primary); }
+    .privacy-checkbox-input:checked + .privacy-checkmark svg { opacity: 1; transform: scale(1); }
+    .privacy-text-wrap { flex: 1; }
+    .privacy-text { font-family: 'Source Sans 3', sans-serif; font-size: 0.9rem; color: var(--text-muted); line-height: 1.65; }
+    .privacy-text a { color: var(--primary-light); text-decoration: underline; text-decoration-color: rgba(196,181,253,0.35); text-underline-offset: 2px; transition: color 0.15s; }
+    .privacy-text a:hover { color: var(--text); }
+    .privacy-error { font-family: 'Source Sans 3', sans-serif; font-size: 0.8rem; color: #F87171; margin-top: 0.625rem; display: none; }
+    .privacy-error.visible { display: block; }
+
+    /* ── SUBMIT BUTTON ── */
+    .btn-submit {
+      width: 100%; padding: 1.0625rem;
+      background: var(--gradient); border: none; border-radius: 12px;
+      color: #fff; font-family: 'Lexend', sans-serif;
+      font-size: 1rem; font-weight: 600; cursor: pointer; letter-spacing: 0.01em;
+      display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+      box-shadow: 0 4px 24px rgba(139,92,246,0.32);
+      transition: opacity 0.2s, transform 0.15s, box-shadow 0.2s;
+    }
+    .btn-submit:hover { opacity: 0.92; transform: translateY(-1px); box-shadow: 0 8px 32px rgba(139,92,246,0.42); }
+    .btn-submit:active { transform: none; opacity: 0.85; }
+    .btn-submit:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
+    .btn-arrow-modal { transition: transform 0.2s; }
+    .btn-submit:hover .btn-arrow-modal { transform: translateX(4px); }
+    .btn-spinner {
+      width: 16px; height: 16px;
+      border: 2px solid rgba(255,255,255,0.3); border-top-color: #fff;
+      border-radius: 50%; animation: modal-spin 0.7s linear infinite; display: none;
+    }
+    @keyframes modal-spin { to { transform: rotate(360deg); } }
+    .btn-submit.loading .btn-spinner { display: block; }
+    .btn-submit.loading .btn-label-modal { display: none; }
+    .btn-submit.loading .btn-arrow-modal { display: none; }
+
+    /* ── SUCCESS STATE ── */
+    .success-state {
+      display: none; flex-direction: column; align-items: center;
+      text-align: center; padding: 1.5rem 0 0.5rem;
+    }
+    .success-state.visible { display: flex; }
+    .success-icon-wrap {
+      width: 76px; height: 76px; border-radius: 50%;
+      background: rgba(52,211,153,0.1); border: 1.5px solid rgba(52,211,153,0.28);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.625rem;
+      animation: modal-pop-in 0.4s cubic-bezier(0.34,1.56,0.64,1) both;
+    }
+    @keyframes modal-pop-in { from { transform: scale(0.55); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .success-title { font-family: 'Lexend', sans-serif; font-size: 1.4375rem; font-weight: 700; letter-spacing: -0.02em; color: var(--text); margin-bottom: 0.625rem; }
+    .success-body { font-family: 'Source Sans 3', sans-serif; font-size: 0.9375rem; color: var(--text-muted); line-height: 1.7; max-width: 340px; }
+    .btn-close-success {
+      margin-top: 2rem; padding: 0.75rem 2.125rem;
+      background: rgba(139,92,246,0.1); border: 1px solid var(--border);
+      border-radius: 999px; color: var(--primary-light);
+      font-family: 'Lexend', sans-serif; font-size: 0.9rem; font-weight: 500;
+      cursor: pointer; transition: background 0.2s, border-color 0.2s;
+    }
+    .btn-close-success:hover { background: rgba(139,92,246,0.18); border-color: rgba(139,92,246,0.42); }
+
+    @media (max-width: 560px) { .modal-box { padding: 2rem 1.375rem 1.75rem; } }
+
+    /* ── CAPTCHA ── */
+    .captcha-block {
+      margin-bottom: 1.25rem;
+      padding: 1.125rem 1.25rem;
+      background: rgba(139,92,246,0.04);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .captcha-block.is-error {
+      border-color: rgba(248,113,113,0.5);
+      background: rgba(248,113,113,0.04);
+    }
+    .captcha-top-label {
+      font-family: 'Lexend', sans-serif;
+      font-size: 0.68rem; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--text-muted); margin-bottom: 0.875rem;
+      display: flex; align-items: center; gap: 0.4rem;
+    }
+    .captcha-top-label svg { flex-shrink: 0; }
+    .captcha-row {
+      display: flex; align-items: center; gap: 0.75rem;
+    }
+    .captcha-challenge {
+      font-family: 'Lexend', sans-serif;
+      font-size: 1.25rem; font-weight: 700;
+      letter-spacing: -0.01em;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      white-space: nowrap;
+      flex-shrink: 0;
+      min-width: 100px;
+    }
+    .captcha-equals {
+      color: var(--text-muted); font-size: 1.1rem; flex-shrink: 0;
+    }
+    .captcha-input {
+      flex: 1;
+      max-width: 100px;
+      text-align: center;
+      font-family: 'Lexend', sans-serif;
+      font-size: 1rem; font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+    .captcha-refresh {
+      background: none;
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      width: 36px; height: 36px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; color: var(--text-muted);
+      flex-shrink: 0;
+      transition: border-color 0.2s, color 0.2s, transform 0.3s;
+    }
+    .captcha-refresh:hover {
+      border-color: var(--primary); color: var(--primary-light);
+      transform: rotate(90deg);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">
+      <svg class="nav-logo-mark" width="26" height="30" viewBox="0 0 26 30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="lg-nav" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#8B5CF6"/>
+            <stop offset="100%" stop-color="#0EA5E9"/>
+          </linearGradient>
+        </defs>
+        <polygon points="13,1 25,7.5 25,22.5 13,29 1,22.5 1,7.5" fill="url(#lg-nav)"/>
+        <text x="13" y="15.5" text-anchor="middle" dominant-baseline="central"
+              font-family="Lexend, sans-serif" font-weight="700" font-size="12" fill="white">C</text>
+      </svg>
+      Cognitiva<span> Technologies</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="cognitiva-identidad.html" data-i18n="nav.identity">Identidad</a></li>
+      <li><a href="#servicios" data-i18n="nav.services">Servicios</a></li>
+      <li><a href="#agentes" data-i18n="nav.agents">Agentes IA</a></li>
+      <li><a href="#proceso" data-i18n="nav.process">Proceso</a></li>
+      <li>
+        <button id="theme-toggle" class="theme-toggle-btn" title="Cambiar modo">
+          <!-- Moon: visible en modo oscuro -->
+          <svg id="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+          </svg>
+          <!-- Sun: visible en modo claro -->
+          <svg id="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"/>
+            <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+        </button>
+      </li>
+      <li><a href="#" class="nav-cta js-open-modal" data-i18n="nav.cta">Agendar Llamada</a></li>
+      <li>
+        <button id="lang-toggle" class="lang-toggle-btn" title="Switch to English">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+          </svg>
+          <span id="lang-label">EN</span>
+        </button>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div id="shader-canvas"></div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        <span data-i18n="hero.badge">IA aplicada a resultados de negocio</span>
+      </div>
+      <h1 data-i18n-html="hero.h1">
+        Automatiza tu empresa<br />
+        con <span class="gradient-text">Inteligencia Artificial</span>
+      </h1>
+      <p data-i18n="hero.p">
+        Diseñamos e implementamos soluciones de IA y automatización adaptadas a las pymes. Menos tareas manuales, más resultados.
+      </p>
+      <div class="hero-actions">
+        <a href="#servicios" class="btn-secondary">
+          <span data-i18n="hero.btn">Ver Servicios</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- METRICS -->
+  <div class="metrics">
+    <div class="metric-item">
+      <div class="metric-number">+80%</div>
+      <div class="metric-label" data-i18n="metric.1">Reducción tareas manuales</div>
+    </div>
+    <div class="metric-item">
+      <div class="metric-number">6</div>
+      <div class="metric-label" data-i18n="metric.2">Líneas de servicio</div>
+    </div>
+    <div class="metric-item">
+      <div class="metric-number">48h</div>
+      <div class="metric-label" data-i18n="metric.3">Primer prototipo funcional</div>
+    </div>
+    <div class="metric-item">
+      <div class="metric-number">100%</div>
+      <div class="metric-label" data-i18n="metric.4">Enfoque en transformación digital</div>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section class="services" id="servicios">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag" data-i18n="svc.tag">Servicios</div>
+        <h2 class="section-title" data-i18n-html="svc.title">Todo lo que su empresa necesita<br />para escalar con IA</h2>
+        <p class="section-subtitle" data-i18n="svc.subtitle">Desde la automatización operativa hasta portales web de alto rendimiento.</p>
+      </div>
+    </div>
+    <!-- Feature Carousel -->
+    <div class="fc-wrapper">
+      <div class="fc-container">
+        <!-- Left: animated chips -->
+        <div class="fc-left" id="fc-left">
+          <div class="fc-fade fc-fade-top"></div>
+          <div class="fc-fade fc-fade-bottom"></div>
+          <div class="fc-chips-track" id="fc-chips-track"></div>
+        </div>
+        <!-- Right: card stack -->
+        <div class="fc-right">
+          <div class="fc-cards-area" id="fc-cards-area"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how-it-works" id="proceso">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag" data-i18n="hiw.tag">Metodología</div>
+        <h2 class="section-title" data-i18n-html="hiw.title">De la idea a la automatización<br />en 4 pasos</h2>
+      </div>
+      <div class="steps-grid">
+        <div class="step">
+          <div class="step-number">01</div>
+          <h3 data-i18n="hiw.1.h">Diagnóstico</h3>
+          <p data-i18n="hiw.1.p">Analizamos tus procesos actuales e identificamos oportunidades de automatización.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">02</div>
+          <h3 data-i18n="hiw.2.h">Diseño</h3>
+          <p data-i18n="hiw.2.p">Diseñamos la arquitectura de la solución y definimos el roadmap tecnológico.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">03</div>
+          <h3 data-i18n="hiw.3.h">Implementación</h3>
+          <p data-i18n="hiw.3.p">Desarrollamos e integramos las soluciones IA con tus sistemas existentes.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">04</div>
+          <h3 data-i18n="hiw.4.h">Optimización</h3>
+          <p data-i18n="hiw.4.p">Monitoreamos, medimos y mejoramos continuamente los resultados.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AGENTS -->
+  <section class="agents" id="agentes">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag" data-i18n="agt.tag">Agentes IA</div>
+        <h2 class="section-title" data-i18n="agt.title">Tu equipo de agentes inteligentes</h2>
+        <p class="section-subtitle" data-i18n="agt.subtitle">Cada agente especializado en un área crítica de tu negocio, disponible 24/7.</p>
+      </div>
+      <div class="agents-tabs-layout">
+
+        <!-- Left: tab list -->
+        <div class="agents-tab-list" id="agents-tab-list">
+          <div class="agents-tab-item atab-active" data-index="0">
+            <h4>Agente Financiero</h4>
+            <div class="atab-progress"><div class="atab-progress-bar"></div></div>
+          </div>
+          <div class="agents-tab-item" data-index="1">
+            <h4>Agente Comercial</h4>
+            <div class="atab-progress"><div class="atab-progress-bar"></div></div>
+          </div>
+          <div class="agents-tab-item" data-index="2">
+            <h4>Agente Documental</h4>
+            <div class="atab-progress"><div class="atab-progress-bar"></div></div>
+          </div>
+          <div class="agents-tab-item" data-index="3">
+            <h4>Agente RRHH</h4>
+            <div class="atab-progress"><div class="atab-progress-bar"></div></div>
+          </div>
+          <div class="agents-tab-item" data-index="4">
+            <h4>Chatbot Interno</h4>
+            <div class="atab-progress"><div class="atab-progress-bar"></div></div>
+          </div>
+        </div>
+
+        <!-- Right: content panel -->
+        <div class="agents-content-panel" id="agents-content-panel">
+          <div class="acp-avatar" id="acp-avatar">
+            <svg id="acp-icon" viewBox="0 0 24 24" fill="none" stroke-width="1.5"></svg>
+          </div>
+          <div class="acp-body">
+            <div class="acp-tag" id="acp-tag">Agente IA</div>
+            <h3 id="acp-title"></h3>
+            <p id="acp-desc"></p>
+            <div class="acp-features" id="acp-features"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- CTA FINAL -->
+  <section class="cta-final" id="contacto">
+    <div class="cta-final-glow"></div>
+    <div class="cta-final-content">
+      <div class="section-tag" data-i18n="cta.tag">Empieza hoy</div>
+      <h2 data-i18n-html="cta.title">¿Listo para automatizar<br /><span style="background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">tu empresa con IA?</span></h2>
+      <p data-i18n="cta.p">Agenda una sesión de diagnóstico gratuita de 30 minutos y descubre qué procesos puedes automatizar esta semana.</p>
+      <div class="cta-form">
+        <input type="email" id="cta-email-input" placeholder="tu@empresa.com" data-i18n-placeholder="cta.placeholder" />
+        <button type="button" class="btn-primary" id="cta-email-btn" style="white-space:nowrap;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          <span data-i18n="cta.btn">Agendar Llamada</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">
+      <svg width="22" height="26" viewBox="0 0 26 30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="lg-footer" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#8B5CF6"/>
+            <stop offset="100%" stop-color="#0EA5E9"/>
+          </linearGradient>
+        </defs>
+        <polygon points="13,1 25,7.5 25,22.5 13,29 1,22.5 1,7.5" fill="url(#lg-footer)"/>
+        <text x="13" y="15.5" text-anchor="middle" dominant-baseline="central"
+              font-family="Lexend, sans-serif" font-weight="700" font-size="12" fill="white">C</text>
+      </svg>
+      Cognitiva<span style="font-weight:300"> Technologies</span>
+    </div>
+    <p data-i18n="footer.copy">© 2025 Cognitiva Technologies. Todos los derechos reservados.</p>
+    <ul class="footer-links">
+      <li><a href="#" data-i18n="footer.privacy">Privacidad</a></li>
+      <li><a href="#" data-i18n="footer.terms">Términos</a></li>
+      <li><a href="#" data-i18n="footer.contact">Contacto</a></li>
+    </ul>
+  </footer>
+
+  <!-- MODAL FORMULARIO -->
+  <div id="contact-modal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-heading">
+
+      <button class="modal-close js-close-modal" aria-label="Cerrar">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M1 1l10 10M11 1L1 11"/>
+        </svg>
+      </button>
+
+      <!-- Estado formulario -->
+      <div id="modal-form-state">
+        <div class="modal-header">
+          <p class="modal-eyebrow" data-i18n="modal.eyebrow">Agenda tu cita</p>
+          <h2 class="modal-title" id="modal-heading" data-i18n="modal.title">Cuéntanos tu reto</h2>
+          <p class="modal-subtitle" data-i18n="modal.subtitle">Completa el formulario y te contactaremos en menos de 24 horas para coordinar una reunión.</p>
+        </div>
+
+        <form class="contact-form" id="contact-form" novalidate>
+
+          <!-- Nombre completo -->
+          <div class="form-group">
+            <label class="form-label" for="f-nombre"><span data-i18n="modal.f.nombre">Nombre completo</span> <span class="required">*</span></label>
+            <input type="text" id="f-nombre" name="nombre" class="form-input" placeholder="Ej. María García Rodríguez" data-i18n-placeholder="modal.f.nombre.ph" autocomplete="name" required>
+            <p class="field-error" id="err-nombre" role="alert">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="6" r="5"/><path d="M6 3.5v3M6 8.5v.5"/></svg>
+              Ingresa tu nombre completo.
+            </p>
+          </div>
+
+          <!-- Celular -->
+          <div class="form-group">
+            <label class="form-label" for="f-celular"><span data-i18n="modal.f.celular">Número de celular</span> <span class="required">*</span></label>
+            <input type="tel" id="f-celular" name="celular" class="form-input" placeholder="+57 300 000 0000" data-i18n-placeholder="modal.f.celular.ph" autocomplete="tel" required>
+            <p class="field-error" id="err-celular" role="alert">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="6" r="5"/><path d="M6 3.5v3M6 8.5v.5"/></svg>
+              Ingresa un número de celular válido.
+            </p>
+          </div>
+
+          <!-- Email -->
+          <div class="form-group">
+            <label class="form-label" for="f-email"><span data-i18n="modal.f.email">Correo electrónico</span> <span class="required">*</span></label>
+            <input type="email" id="f-email" name="email" class="form-input" placeholder="tu@empresa.com" data-i18n-placeholder="modal.f.email.ph" autocomplete="email" required>
+            <p class="field-error" id="err-email" role="alert">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="6" r="5"/><path d="M6 3.5v3M6 8.5v.5"/></svg>
+              Ingresa un correo electrónico válido.
+            </p>
+          </div>
+
+          <!-- Empresa -->
+          <div class="form-group">
+            <label class="form-label" for="f-empresa"><span data-i18n="modal.f.empresa">Empresa / organización</span> <span class="required">*</span></label>
+            <input type="text" id="f-empresa" name="empresa" class="form-input" placeholder="Nombre de tu empresa u organización" data-i18n-placeholder="modal.f.empresa.ph" autocomplete="organization" required>
+            <p class="field-error" id="err-empresa" role="alert">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="6" r="5"/><path d="M6 3.5v3M6 8.5v.5"/></svg>
+              Ingresa el nombre de tu empresa u organización.
+            </p>
+          </div>
+
+          <!-- Reto -->
+          <div class="form-group">
+            <label class="form-label" for="f-reto"><span data-i18n="modal.f.reto">Descripción breve del reto</span> <span class="required">*</span></label>
+            <textarea id="f-reto" name="reto" class="form-textarea" placeholder="Cuéntanos qué problema o reto quieres resolver con tecnología o IA…" data-i18n-placeholder="modal.f.reto.ph" required></textarea>
+            <p class="field-error" id="err-reto" role="alert">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="6" r="5"/><path d="M6 3.5v3M6 8.5v.5"/></svg>
+              Describe brevemente tu reto o necesidad (mín. 10 caracteres).
+            </p>
+          </div>
+
+          <!-- Privacidad -->
+          <div class="privacy-block" id="privacy-block">
+            <label class="privacy-label">
+              <input type="checkbox" id="f-privacy" name="privacy" class="privacy-checkbox-input" required>
+              <span class="privacy-checkmark" aria-hidden="true">
+                <svg width="11" height="8" viewBox="0 0 11 8" fill="none">
+                  <path d="M1 3.5L4 6.5L10 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span class="privacy-text-wrap">
+                <span class="privacy-text" data-i18n-html="modal.privacy">
+                  He leído y acepto el <a href="acuerdo-privacidad.html" target="_blank" rel="noopener">acuerdo de privacidad</a> y la <a href="politica-tratamiento-datos.html" target="_blank" rel="noopener">política de tratamiento de datos</a> de Cognitiva Technologies.
+                </span>
+                <p class="privacy-error" id="err-privacy" role="alert">
+                  Debes aceptar el acuerdo de privacidad para continuar.
+                </p>
+              </span>
+            </label>
+          </div>
+
+          <!-- CAPTCHA -->
+          <!-- reCAPTCHA v3 — invisible, sin interacción del usuario -->
+          <p style="font-size:0.75rem;color:var(--text-dim);margin-bottom:1rem;line-height:1.5;">
+            Este sitio está protegido por reCAPTCHA.
+            Se aplican la <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="color:var(--primary-light);">Política de privacidad</a>
+            y los <a href="https://policies.google.com/terms" target="_blank" rel="noopener" style="color:var(--primary-light);">Términos de servicio</a> de Google.
+          </p>
+
+          <!-- Error general del servidor -->
+          <p class="field-error" id="err-server" role="alert" style="margin-bottom:0.75rem;">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="6" r="5"/><path d="M6 3.5v3M6 8.5v.5"/></svg>
+            <span id="err-server-msg">Error al enviar el formulario. Intenta de nuevo.</span>
+          </p>
+
+          <!-- Submit -->
+          <button type="submit" class="btn-submit" id="btn-submit">
+            <span class="btn-spinner"></span>
+            <span class="btn-label-modal" data-i18n="modal.submit">Enviar solicitud de cita</span>
+            <span class="btn-arrow-modal">→</span>
+          </button>
+
+        </form>
+      </div>
+
+      <!-- Estado éxito -->
+      <div class="success-state" id="modal-success-state">
+        <div class="success-icon-wrap">
+          <svg width="30" height="30" viewBox="0 0 30 30" fill="none">
+            <path d="M5.5 15L12 21.5L24.5 8.5" stroke="#34D399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="success-title" data-i18n="modal.success.title">¡Solicitud enviada!</h3>
+        <p class="success-body" data-i18n="modal.success.body">Nuestro equipo revisará tu información y se pondrá en contacto contigo en menos de 24 horas hábiles.</p>
+        <button class="btn-close-success" id="btn-close-success" data-i18n="modal.success.btn">Cerrar</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── AGENTS AWS-STYLE TAB CAROUSEL JS ── -->
+  <script>
+  (function() {
+    const AGENTS = [
+      {
+        tag: 'Finanzas',
+        title: 'Agente Financiero',
+        desc: 'Monitorea KPIs, genera reportes de flujo de caja y proyecciones automáticas. Toma decisiones basadas en datos en tiempo real.',
+        features: ['KPIs en tiempo real', 'Flujo de caja', 'Proyecciones', 'Alertas inteligentes'],
+        iconPath: 'M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z'
+      },
+      {
+        tag: 'Ventas',
+        title: 'Agente Comercial',
+        desc: 'Gestiona cotizaciones, hace seguimiento del pipeline y automatiza el contacto con prospectos para cerrar más negocios.',
+        features: ['Cotizaciones automáticas', 'Pipeline de ventas', 'Seguimiento', 'CRM integrado'],
+        iconPath: 'M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 00-.75.75v.75m0 0H3.75'
+      },
+      {
+        tag: 'Documentos',
+        title: 'Agente Documental',
+        desc: 'Clasifica, extrae y organiza información de contratos, facturas y cualquier documento empresarial de forma automática.',
+        features: ['Lectura de PDFs', 'Extracción de datos', 'Clasificación', 'Búsqueda inteligente'],
+        iconPath: 'M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z'
+      },
+      {
+        tag: 'Talento',
+        title: 'Agente RRHH',
+        desc: 'Automatiza el onboarding, gestiona evaluaciones de desempeño y responde consultas del equipo sobre políticas y beneficios.',
+        features: ['Onboarding digital', 'Evaluaciones', 'Gestión de talento', 'Consultas 24/7'],
+        iconPath: 'M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z'
+      },
+      {
+        tag: 'Soporte',
+        title: 'Chatbot Interno',
+        desc: 'Responde preguntas del equipo al instante usando la base de conocimiento de tu empresa. Disponible en todos los canales.',
+        features: ['Respuestas instantáneas', 'Base de conocimiento', 'Multi-canal', 'Escalado inteligente'],
+        iconPath: 'M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z'
+      }
+    ];
+
+    const DURATION = 4000; // ms per tab
+    const tabItems = document.querySelectorAll('.agents-tab-item');
+    const panel    = document.getElementById('agents-content-panel');
+    const icon     = document.getElementById('acp-icon');
+    const tag      = document.getElementById('acp-tag');
+    const title    = document.getElementById('acp-title');
+    const desc     = document.getElementById('acp-desc');
+    const features = document.getElementById('acp-features');
+
+    let current = 0;
+    let timer   = null;
+
+    function renderContent(idx) {
+      const es = AGENTS[idx];
+      const en = (window.__AGENTS_EN && window.__AGENTS_EN[idx]) || null;
+      const a  = (window.__cgLang === 'en' && en) ? { ...es, ...en } : es;
+      panel.style.opacity = '0';
+      setTimeout(function() {
+        icon.setAttribute('d', '');
+        icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="' + es.iconPath + '"/>';
+        tag.textContent   = a.tag;
+        title.textContent = a.title;
+        desc.textContent  = a.desc;
+        features.innerHTML = a.features.map(function(f) {
+          return '<span class="acp-feature">' + f + '</span>';
+        }).join('');
+        panel.style.opacity = '1';
+      }, 180);
+    }
+
+    function activate(idx) {
+      // Reset all tabs
+      tabItems.forEach(function(el) {
+        el.classList.remove('atab-active');
+        // Force restart animation by cloning progress bar
+        var bar = el.querySelector('.atab-progress-bar');
+        var newBar = bar.cloneNode(true);
+        bar.parentNode.replaceChild(newBar, bar);
+      });
+
+      // Activate selected
+      tabItems[idx].classList.add('atab-active');
+      current = idx;
+      renderContent(idx);
+
+      // Restart auto-advance timer
+      clearTimeout(timer);
+      timer = setTimeout(function() {
+        activate((current + 1) % AGENTS.length);
+      }, DURATION);
+    }
+
+    // Bind clicks
+    tabItems.forEach(function(el) {
+      el.addEventListener('click', function() {
+        activate(parseInt(el.getAttribute('data-index')));
+      });
+    });
+
+    // Start
+    activate(0);
+
+    // Exponer para el sistema de traducción
+    window.__agentActivate = activate;
+    window.__agentCurrent  = function() { return current; };
+  })();
+  </script>
+
+  <!-- ── THEME TOGGLE JS ── -->
+  <script>
+  (function() {
+    const btn  = document.getElementById('theme-toggle');
+    const body = document.body;
+    const saved = localStorage.getItem('sb-theme') || 'dark';
+    body.setAttribute('data-theme', saved);
+
+    btn.addEventListener('click', function() {
+      const next = body.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      body.setAttribute('data-theme', next);
+      localStorage.setItem('sb-theme', next);
+    });
+  })();
+  </script>
+
+  <!-- ── MODAL JS ── -->
+  <script>
+  (function() {
+    var modal        = document.getElementById('contact-modal');
+    var formState    = document.getElementById('modal-form-state');
+    var successState = document.getElementById('modal-success-state');
+    var closeBtn     = document.getElementById('modal-close-btn-main');
+
+    /* ── Open / Close ── */
+    function openModal(e) {
+      if (e && e.preventDefault) e.preventDefault();
+      modal.setAttribute('aria-hidden', 'false');
+      modal.classList.add('modal-open');
+      document.body.style.overflow = 'hidden';
+      requestAnimationFrame(function() {
+        requestAnimationFrame(function() {
+          modal.classList.add('modal-visible');
+        });
+      });
+    }
+
+    function closeModal() {
+      modal.classList.remove('modal-visible');
+      document.body.style.overflow = '';
+      setTimeout(function() {
+        modal.classList.remove('modal-open');
+        modal.setAttribute('aria-hidden', 'true');
+      }, 270);
+    }
+
+    document.querySelectorAll('.js-open-modal').forEach(function(el) {
+      el.addEventListener('click', openModal);
+    });
+
+    /* ── CTA email input: pre-llena email en modal y lo abre ── */
+    function openModalWithEmail(email) {
+      var modalEmail = document.getElementById('f-email');
+      if (modalEmail && email) {
+        modalEmail.value = email.trim();
+        // Disparar validación visual inmediatamente
+        if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+          modalEmail.classList.add('is-valid');
+          modalEmail.classList.remove('is-error');
+          document.getElementById('err-email').classList.remove('visible');
+        }
+      }
+      openModal(null);
+    }
+
+    var ctaInput = document.getElementById('cta-email-input');
+    var ctaBtn   = document.getElementById('cta-email-btn');
+
+    if (ctaBtn) {
+      ctaBtn.addEventListener('click', function() {
+        openModalWithEmail(ctaInput ? ctaInput.value : '');
+      });
+    }
+
+    if (ctaInput) {
+      ctaInput.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          openModalWithEmail(ctaInput.value);
+        }
+      });
+    }
+
+    document.querySelectorAll('.js-close-modal').forEach(function(el) {
+      el.addEventListener('click', closeModal);
+    });
+
+    modal.addEventListener('click', function(e) {
+      if (e.target === modal) closeModal();
+    });
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && modal.classList.contains('modal-open')) closeModal();
+    });
+
+    /* ── Form validation ── */
+    var fields = {
+      nombre:  { el: document.getElementById('f-nombre'),  err: document.getElementById('err-nombre'),  ok: function(v){ return v.trim().length >= 3; } },
+      celular: { el: document.getElementById('f-celular'), err: document.getElementById('err-celular'), ok: function(v){ return /^[\d\s\+\-\(\)]{7,}$/.test(v.trim()); } },
+      email:   { el: document.getElementById('f-email'),   err: document.getElementById('err-email'),   ok: function(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()); } },
+      empresa: { el: document.getElementById('f-empresa'), err: document.getElementById('err-empresa'), ok: function(v){ return v.trim().length >= 2; } },
+      reto:    { el: document.getElementById('f-reto'),    err: document.getElementById('err-reto'),    ok: function(v){ return v.trim().length >= 10; } }
+    };
+
+    var privacyBlock    = document.getElementById('privacy-block');
+    var privacyCheckbox = document.getElementById('f-privacy');
+    var privacyError    = document.getElementById('err-privacy');
+
+    function validateField(key) {
+      var f = fields[key];
+      if (!f.ok(f.el.value)) {
+        f.el.classList.add('is-error'); f.el.classList.remove('is-valid');
+        f.err.classList.add('visible'); return false;
+      }
+      f.el.classList.remove('is-error'); f.el.classList.add('is-valid');
+      f.err.classList.remove('visible'); return true;
+    }
+
+    function validatePrivacy() {
+      if (!privacyCheckbox.checked) {
+        privacyBlock.classList.add('is-error'); privacyError.classList.add('visible'); return false;
+      }
+      privacyBlock.classList.remove('is-error'); privacyError.classList.remove('visible'); return true;
+    }
+
+    function validateAll() {
+      var valid = true;
+      Object.keys(fields).forEach(function(key) { if (!validateField(key)) valid = false; });
+      if (!validatePrivacy()) valid = false;
+      return valid;
+    }
+
+    Object.keys(fields).forEach(function(key) {
+      var f = fields[key];
+      f.el.addEventListener('blur', function() { validateField(key); });
+      f.el.addEventListener('input', function() {
+        if (f.el.classList.contains('is-error') && f.ok(f.el.value)) {
+          f.el.classList.remove('is-error'); f.el.classList.add('is-valid');
+          f.err.classList.remove('visible');
+        }
+      });
+    });
+
+    privacyCheckbox.addEventListener('change', validatePrivacy);
+
+    function showSuccess() {
+      formState.style.display = 'none';
+      document.querySelectorAll('.js-close-modal').forEach(function(el){ el.style.display = 'none'; });
+      successState.classList.add('visible');
+    }
+
+    function resetForm() {
+      document.getElementById('contact-form').reset();
+      Object.keys(fields).forEach(function(key) {
+        var f = fields[key];
+        f.el.classList.remove('is-error', 'is-valid'); f.err.classList.remove('visible');
+      });
+      privacyBlock.classList.remove('is-error'); privacyError.classList.remove('visible');
+      hideServerError();
+      formState.style.display = '';
+      document.querySelectorAll('.js-close-modal').forEach(function(el){ el.style.display = ''; });
+      successState.classList.remove('visible');
+    }
+
+    document.getElementById('btn-close-success').addEventListener('click', function() {
+      closeModal(); setTimeout(resetForm, 300);
+    });
+
+    /* ── Backend URL — reemplaza con la URL real de Railway en producción ── */
+    var BACKEND_URL = 'https://TU-PROYECTO.up.railway.app';
+
+    /* ── reCAPTCHA site key — debe coincidir con el script cargado en <head> ── */
+    var RECAPTCHA_SITE_KEY = 'YOUR_RECAPTCHA_SITE_KEY';
+
+    var errServer    = document.getElementById('err-server');
+    var errServerMsg = document.getElementById('err-server-msg');
+
+    function showServerError(msg) {
+      errServerMsg.textContent = msg || 'Error al enviar el formulario. Intenta de nuevo.';
+      errServer.classList.add('visible');
+    }
+    function hideServerError() {
+      errServer.classList.remove('visible');
+    }
+
+    /* ── Submit ── */
+    document.getElementById('contact-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      hideServerError();
+      if (!validateAll()) return;
+
+      var btn = document.getElementById('btn-submit');
+      btn.disabled = true;
+      btn.classList.add('loading');
+
+      /* 1. Obtener token reCAPTCHA v3 */
+      grecaptcha.ready(function() {
+        grecaptcha.execute(RECAPTCHA_SITE_KEY, { action: 'contact' })
+          .then(function(token) {
+
+            /* 2. Enviar al backend */
+            return fetch(BACKEND_URL + '/api/contact', {
+              method : 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body   : JSON.stringify({
+                nombre  : document.getElementById('f-nombre').value,
+                celular : document.getElementById('f-celular').value,
+                email   : document.getElementById('f-email').value,
+                empresa : document.getElementById('f-empresa').value,
+                reto    : document.getElementById('f-reto').value,
+                recaptchaToken: token,
+              }),
+            });
+          })
+          .then(function(res) {
+            return res.json().then(function(data) {
+              return { status: res.status, data: data };
+            });
+          })
+          .then(function(result) {
+            btn.disabled = false;
+            btn.classList.remove('loading');
+            if (result.status === 200) {
+              showSuccess();
+            } else {
+              showServerError(result.data && result.data.error);
+            }
+          })
+          .catch(function() {
+            btn.disabled = false;
+            btn.classList.remove('loading');
+            showServerError('No se pudo conectar con el servidor. Revisa tu conexión.');
+          });
+      });
+    });
+  })();
+  </script>
+
+  <!-- ── HOVER GLOW BUTTON JS ── -->
+  <script>
+  (function() {
+    function initGlow(btn) {
+      const spot = document.createElement('span');
+      spot.className = 'btn-glow-spot';
+      btn.appendChild(spot);
+
+      btn.addEventListener('mousemove', function(e) {
+        const r  = btn.getBoundingClientRect();
+        const x  = e.clientX - r.left;
+        const y  = e.clientY - r.top;
+        spot.style.left = x + 'px';
+        spot.style.top  = y + 'px';
+      });
+    }
+
+    document.querySelectorAll('.btn-primary, .nav-cta').forEach(initGlow);
+  })();
+  </script>
+
+  <!-- ── FEATURE CAROUSEL JS ── -->
+  <script>
+  (function() {
+    const FEATURES = [
+      {
+        id: 'finance',
+        label: 'Soluciones Financieras',
+        image: 'Assets2/Soluciones Financieras - Variante C.html',
+        description: 'Dashboards, proyecciones y alertas financieras en tiempo real.',
+        iconPath: 'M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625z'
+      },
+      {
+        id: 'automation',
+        label: 'AI Automation',
+        image: 'Assets2/AI Automation - Variante A.html',
+        description: 'Automatización de procesos repetitivos con pipelines IA de extremo a extremo.',
+        iconPath: 'M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z',
+        shift: true
+      },
+      {
+        id: 'consulting',
+        label: 'Consultoría BA',
+        image: 'Assets2/Consultor-a BA - Variante A.html',
+        description: 'Roadmaps tecnológicos y transformación digital accionable.',
+        iconPath: 'M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0H3',
+        shift: true
+      },
+      {
+        id: 'web',
+        label: 'Portales Web Premium',
+        image: 'Assets2/Portales Web - Variante C.html',
+        description: 'Sitios premium con SEO técnico, CRM y chatbots IA integrados.',
+        iconPath: 'M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582'
+      },
+      {
+        id: 'qa',
+        label: 'QA as a Service',
+        image: 'Assets2/QA as a Service - Variante C.html',
+        description: 'Testing funcional, auditorías y calidad garantizada en cada entrega.',
+        iconPath: 'M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12',
+        shift: true
+      },
+      {
+        id: 'agents',
+        label: 'Agentes IA',
+        image: 'Assets2/Agentes IA - Variante A.html',
+        description: 'Asistentes inteligentes disponibles 24/7 para cada área de tu negocio.',
+        iconPath: 'M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z'
+      },
+    ];
+
+    const ITEM_HEIGHT = 65;
+    const N = FEATURES.length;
+
+    function wrap(min, max, v) {
+      const size = max - min;
+      return ((((v - min) % size) + size) % size) + min;
+    }
+
+    let step = 0;
+
+    // Build DOM
+    const chipsTrack = document.getElementById('fc-chips-track');
+    const cardsArea  = document.getElementById('fc-cards-area');
+
+    // Create chips
+    const chipEls = FEATURES.map((f, i) => {
+      const div = document.createElement('div');
+      div.className = 'fc-chip';
+      div.setAttribute('data-feature-id', f.id);
+      div.innerHTML = `
+        <div class="fc-chip-inner">
+          <svg class="fc-chip-icon" viewBox="0 0 24 24" fill="none" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="${f.iconPath}"/>
+          </svg>
+          <span>${f.label}</span>
+        </div>`;
+      div.addEventListener('click', () => {
+        const cur = ((step % N) + N) % N;
+        const diff = (i - cur + N) % N;
+        if (diff > 0) { step += diff; render(); }
+      });
+      chipsTrack.appendChild(div);
+      return div;
+    });
+
+    // Create cards
+    const cardEls = FEATURES.map((f, i) => {
+      const div = document.createElement('div');
+      div.className = 'fc-card' + (f.shift ? ' fc-card-shift' : '');
+      const numStr = String(i + 1).padStart(2,'0');
+      div.innerHTML = `
+        <iframe src="${f.image}" title="${f.label}" loading="lazy" scrolling="no" onload="(function(fr){try{var s=fr.contentDocument.createElement('style');s.textContent='.frame-label{display:none!important}';fr.contentDocument.head.appendChild(s);}catch(e){}})(this)"></iframe>
+        <div class="fc-card-overlay">
+          <div class="fc-card-num" data-feature-id="${f.id}" data-feature-num="${numStr}">${numStr} · ${f.label}</div>
+          <p class="fc-card-desc" data-feature-id="${f.id}">${f.description}</p>
+        </div>`;
+      cardsArea.appendChild(div);
+      return div;
+    });
+
+    function render() {
+      const cur = ((step % N) + N) % N;
+
+      // Chips
+      chipEls.forEach((el, i) => {
+        const dist = i - cur;
+        const wd = wrap(-N / 2, N / 2, dist);
+        el.style.transform = `translateY(${wd * ITEM_HEIGHT}px)`;
+        el.style.opacity   = Math.max(0, 1 - Math.abs(wd) * 0.26);
+        el.classList.toggle('fc-active', i === cur);
+      });
+
+      // Cards
+      cardEls.forEach((el, i) => {
+        const diff = i - cur;
+        const len  = N;
+        let nd = diff;
+        if (diff >  len / 2) nd -= len;
+        if (diff < -len / 2) nd += len;
+
+        const isActive = nd === 0;
+        const isPrev   = nd === -1;
+        const isNext   = nd ===  1;
+        const isUnder  = Math.abs(nd) === 2;
+        const visible  = isActive || isPrev || isNext || isUnder;
+
+        const tx  = isActive ? 0  : isPrev ? -90 : isNext ? 90 : 0;
+        const ty  = isUnder  ? 12 : 0;
+        const sc  = isActive ? 1  : isPrev || isNext ? 0.88 : 0.84;
+        const op  = isActive ? 1  : isPrev || isNext ? 0.65 : 0.30;
+        const rot = isPrev   ? -3 : isNext  ? 3 : 0;
+        const zi  = isActive ? 20 : isPrev || isNext ? 10 : isUnder ? 5 : 0;
+
+        el.style.transform  = `translateX(${tx}px) translateY(${ty}px) scale(${sc}) rotate(${rot}deg)`;
+        el.style.opacity    = visible ? op : 0;
+        el.style.zIndex     = zi;
+        el.style.pointerEvents = isActive ? 'auto' : 'none';
+        el.classList.toggle('fc-active', isActive);
+      });
+    }
+
+    // Mouse wheel navigation
+    let wheelCooldown = false;
+    document.getElementById('fc-left').addEventListener('wheel', function(e) {
+      e.preventDefault();
+      if (wheelCooldown) return;
+      wheelCooldown = true;
+      setTimeout(function() { wheelCooldown = false; }, 400);
+      if (e.deltaY > 0) { step++; } else { step--; }
+      render();
+    }, { passive: false });
+
+    cardsArea.addEventListener('wheel', function(e) {
+      e.preventDefault();
+      if (wheelCooldown) return;
+      wheelCooldown = true;
+      setTimeout(function() { wheelCooldown = false; }, 400);
+      if (e.deltaY > 0) { step++; } else { step--; }
+      render();
+    }, { passive: false });
+
+    render();
+    startTimer();
+  })();
+  </script>
+
+  <!-- ── SHADER CANVAS JS ── -->
+  <script>
+    (function() {
+      const container = document.getElementById('shader-canvas');
+
+      const vertexShader = `
+        void main() {
+          gl_Position = vec4(position, 1.0);
+        }
+      `;
+
+      const fragmentShader = `
+        precision highp float;
+        uniform vec2 resolution;
+        uniform float time;
+
+        void main(void) {
+          vec2 uv = (gl_FragCoord.xy * 2.0 - resolution.xy) / min(resolution.x, resolution.y);
+          float t = time * 0.05;
+          float lineWidth = 0.002;
+
+          // Square grid pattern: minimum distance to nearest grid line on x OR y axis
+          float gridStep = 0.2;
+          float sq = min(mod(uv.x, gridStep), mod(uv.y, gridStep));
+
+          vec3 raw = vec3(0.0);
+          for(int j = 0; j < 3; j++){
+            for(int i = 0; i < 5; i++){
+              raw[j] += lineWidth * float(i * i) / abs(
+                fract(t - 0.01 * float(j) + float(i) * 0.01) * 5.0
+                - length(uv)
+                + sq
+              );
+            }
+          }
+
+          // Remap to cool purple/blue palette
+          // Suppress green, blend red+blue channels toward violet tones
+          float r = raw[0] * 0.75 + raw[2] * 0.18;
+          float g = raw[1] * 0.07;
+          float b = raw[2] * 1.1  + raw[0] * 0.38;
+
+          gl_FragColor = vec4(r, g, b, 1.0);
+        }
+      `;
+
+      const camera = new THREE.Camera();
+      camera.position.z = 1;
+
+      const scene = new THREE.Scene();
+      const geometry = new THREE.PlaneGeometry(2, 2);
+
+      const uniforms = {
+        time: { type: 'f', value: 1.0 },
+        resolution: { type: 'v2', value: new THREE.Vector2() }
+      };
+
+      const material = new THREE.ShaderMaterial({
+        uniforms,
+        vertexShader,
+        fragmentShader
+      });
+
+      scene.add(new THREE.Mesh(geometry, material));
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setPixelRatio(window.devicePixelRatio);
+      container.appendChild(renderer.domElement);
+
+      function resize() {
+        const w = container.clientWidth;
+        const h = container.clientHeight;
+        renderer.setSize(w, h);
+        uniforms.resolution.value.x = renderer.domElement.width;
+        uniforms.resolution.value.y = renderer.domElement.height;
+      }
+
+      resize();
+      window.addEventListener('resize', resize, false);
+
+      (function animate() {
+        requestAnimationFrame(animate);
+        uniforms.time.value += 0.05;
+        renderer.render(scene, camera);
+      })();
+    })();
+  </script>
+
+  <!-- ── LANGUAGE TOGGLE JS ── -->
+  <script>
+  (function() {
+    var LANGS = {
+      es: {
+        /* Nav */
+        'nav.identity': 'Identidad',
+        'nav.services': 'Servicios',
+        'nav.agents':   'Agentes IA',
+        'nav.process':  'Proceso',
+        'nav.cta':      'Agendar Llamada',
+        /* Hero */
+        'hero.badge': 'IA aplicada a resultados de negocio',
+        'hero.h1':    'Automatiza tu empresa<br />con <span class="gradient-text">Inteligencia Artificial</span>',
+        'hero.p':     'Diseñamos e implementamos soluciones de IA y automatización adaptadas a las pymes. Menos tareas manuales, más resultados.',
+        'hero.btn':   'Ver Servicios',
+        /* Metrics */
+        'metric.1': 'Reducción tareas manuales',
+        'metric.2': 'Líneas de servicio',
+        'metric.3': 'Primer prototipo funcional',
+        'metric.4': 'Enfoque en transformación digital',
+        /* Services */
+        'svc.tag':      'Servicios',
+        'svc.title':    'Todo lo que su empresa necesita<br />para escalar con IA',
+        'svc.subtitle': 'Desde la automatización operativa hasta portales web de alto rendimiento.',
+        /* How it works */
+        'hiw.tag':   'Metodología',
+        'hiw.title': 'De la idea a la automatización<br />en 4 pasos',
+        'hiw.1.h': 'Diagnóstico',     'hiw.1.p': 'Analizamos tus procesos actuales e identificamos oportunidades de automatización.',
+        'hiw.2.h': 'Diseño',          'hiw.2.p': 'Diseñamos la arquitectura de la solución y definimos el roadmap tecnológico.',
+        'hiw.3.h': 'Implementación',  'hiw.3.p': 'Desarrollamos e integramos las soluciones IA con tus sistemas existentes.',
+        'hiw.4.h': 'Optimización',    'hiw.4.p': 'Monitoreamos, medimos y mejoramos continuamente los resultados.',
+        /* Agents */
+        'agt.tag':      'Agentes IA',
+        'agt.title':    'Tu equipo de agentes inteligentes',
+        'agt.subtitle': 'Cada agente especializado en un área crítica de tu negocio, disponible 24/7.',
+        /* Footer */
+        'footer.copy':    '© 2025 Cognitiva Technologies. Todos los derechos reservados.',
+        'footer.privacy': 'Privacidad',
+        'footer.terms':   'Términos',
+        'footer.contact': 'Contacto',
+        /* Modal */
+        'modal.eyebrow':  'Agenda tu cita',
+        'modal.title':    'Cuéntanos tu reto',
+        'modal.subtitle': 'Completa el formulario y te contactaremos en menos de 24 horas para coordinar una reunión.',
+        'modal.f.nombre':  'Nombre completo',
+        'modal.f.celular': 'Número de celular',
+        'modal.f.email':   'Correo electrónico',
+        'modal.f.empresa': 'Empresa / organización',
+        'modal.f.reto':    'Descripción breve del reto',
+        'modal.f.nombre.ph':  'Ej. María García Rodríguez',
+        'modal.f.celular.ph': '+57 300 000 0000',
+        'modal.f.email.ph':   'tu@empresa.com',
+        'modal.f.empresa.ph': 'Nombre de tu empresa u organización',
+        'modal.f.reto.ph':    'Cuéntanos qué problema o reto quieres resolver con tecnología o IA…',
+        'modal.privacy': 'He leído y acepto el <a href="acuerdo-privacidad.html" target="_blank" rel="noopener">acuerdo de privacidad</a> y la <a href="politica-tratamiento-datos.html" target="_blank" rel="noopener">política de tratamiento de datos</a> de Cognitiva Technologies.',
+        'modal.submit':        'Enviar solicitud de cita',
+        'modal.success.title': '¡Solicitud enviada!',
+        'modal.success.body':  'Nuestro equipo revisará tu información y se pondrá en contacto contigo en menos de 24 horas hábiles.',
+        'modal.success.btn':   'Cerrar',
+        /* CTA */
+        'cta.tag':         'Empieza hoy',
+        'cta.title':       '¿Listo para automatizar<br /><span style="background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">tu empresa con IA?</span>',
+        'cta.p':           'Agenda una sesión de diagnóstico gratuita de 30 minutos y descubre qué procesos puedes automatizar esta semana.',
+        'cta.placeholder': 'tu@empresa.com',
+        'cta.btn':           'Agendar Llamada',
+        'captcha.label':     'Verificación de seguridad',
+        'captcha.placeholder': '?',
+        'captcha.error':     'Respuesta incorrecta. Intenta de nuevo.',
+      },
+      en: {
+        /* Nav */
+        'nav.identity': 'Identity',
+        'nav.services': 'Services',
+        'nav.agents':   'AI Agents',
+        'nav.process':  'Process',
+        'nav.cta':      'Book a Call',
+        /* Hero */
+        'hero.badge': 'AI applied to real business results',
+        'hero.h1':    'Automate your business<br />with <span class="gradient-text">Artificial Intelligence</span>',
+        'hero.p':     'We design and implement AI and automation solutions tailored for SMEs. Fewer manual tasks, more results.',
+        'hero.btn':   'See Services',
+        /* Metrics */
+        'metric.1': 'Reduction in manual tasks',
+        'metric.2': 'Service lines',
+        'metric.3': 'First working prototype',
+        'metric.4': 'Focus on digital transformation',
+        /* Services */
+        'svc.tag':      'Services',
+        'svc.title':    'Everything your business needs<br />to scale with AI',
+        'svc.subtitle': 'From operational automation to high-performance web portals.',
+        /* How it works */
+        'hiw.tag':   'Methodology',
+        'hiw.title': 'From idea to automation<br />in 4 steps',
+        'hiw.1.h': 'Diagnosis',       'hiw.1.p': 'We analyze your current processes and identify automation opportunities.',
+        'hiw.2.h': 'Design',          'hiw.2.p': 'We design the solution architecture and define the technology roadmap.',
+        'hiw.3.h': 'Implementation',  'hiw.3.p': 'We develop and integrate AI solutions with your existing systems.',
+        'hiw.4.h': 'Optimization',    'hiw.4.p': 'We continuously monitor, measure and improve results.',
+        /* Agents */
+        'agt.tag':      'AI Agents',
+        'agt.title':    'Your team of intelligent agents',
+        'agt.subtitle': 'Each agent specialized in a critical area of your business, available 24/7.',
+        /* Footer */
+        'footer.copy':    '© 2025 Cognitiva Technologies. All rights reserved.',
+        'footer.privacy': 'Privacy',
+        'footer.terms':   'Terms',
+        'footer.contact': 'Contact',
+        /* Modal */
+        'modal.eyebrow':  'Schedule your meeting',
+        'modal.title':    'Tell us your challenge',
+        'modal.subtitle': 'Fill out the form and we\'ll contact you within 24 hours to schedule a meeting.',
+        'modal.f.nombre':  'Full name',
+        'modal.f.celular': 'Phone number',
+        'modal.f.email':   'Email address',
+        'modal.f.empresa': 'Company / organization',
+        'modal.f.reto':    'Brief description of your challenge',
+        'modal.f.nombre.ph':  'E.g. John Smith',
+        'modal.f.celular.ph': '+1 555 000 0000',
+        'modal.f.email.ph':   'you@company.com',
+        'modal.f.empresa.ph': 'Your company or organization name',
+        'modal.f.reto.ph':    'Tell us what problem or challenge you want to solve with technology or AI…',
+        'modal.privacy': 'I have read and accept the <a href="acuerdo-privacidad.html" target="_blank" rel="noopener">privacy agreement</a> and the <a href="politica-tratamiento-datos.html" target="_blank" rel="noopener">data processing policy</a> of Cognitiva Technologies.',
+        'modal.submit':        'Submit meeting request',
+        'modal.success.title': 'Request sent!',
+        'modal.success.body':  'Our team will review your information and contact you within 24 business hours.',
+        'modal.success.btn':   'Close',
+        /* CTA */
+        'cta.tag':         'Start today',
+        'cta.title':       'Ready to automate<br /><span style="background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">your business with AI?</span>',
+        'cta.p':           'Schedule a free 30-minute diagnostic session and discover which processes you can automate this week.',
+        'cta.placeholder': 'you@company.com',
+        'cta.btn':           'Book a Call',
+        'captcha.label':     'Security verification',
+        'captcha.placeholder': '?',
+        'captcha.error':     'Wrong answer. Please try again.',
+      }
+    };
+
+    /* Traducciones de contenido dinámico */
+    var FEATURES_EN = {
+      'finance':    { label: 'Financial Solutions',   description: 'Real-time dashboards, projections and financial alerts.' },
+      'automation': { label: 'AI Automation',         description: 'End-to-end AI pipelines that automate repetitive processes.' },
+      'consulting': { label: 'BA Consulting',         description: 'Technology roadmaps and actionable digital transformation.' },
+      'web':        { label: 'Premium Web Portals',   description: 'Premium sites with technical SEO, CRM and AI chatbots.' },
+      'qa':         { label: 'QA as a Service',       description: 'Functional testing, audits and guaranteed quality on every delivery.' },
+      'agents':     { label: 'AI Agents',             description: 'Intelligent assistants available 24/7 for every area of your business.' },
+    };
+
+    /* Exponer AGENTS_EN globalmente ANTES de que el sistema lo use */
+    window.__AGENTS_EN = [
+      { tag: 'Finance',   title: 'Financial Agent',    desc: 'Monitors KPIs, generates cash flow reports and automatic projections. Data-driven decisions in real time.', features: ['Real-time KPIs', 'Cash flow', 'Projections', 'Smart alerts'] },
+      { tag: 'Sales',     title: 'Sales Agent',        desc: 'Manages quotes, tracks the pipeline and automates prospect contact to close more deals.', features: ['Auto quotes', 'Sales pipeline', 'Follow-up', 'Integrated CRM'] },
+      { tag: 'Documents', title: 'Document Agent',     desc: 'Classifies, extracts and organizes information from contracts, invoices and any business document automatically.', features: ['PDF reading', 'Data extraction', 'Classification', 'Smart search'] },
+      { tag: 'Talent',    title: 'HR Agent',           desc: 'Automates onboarding, manages performance reviews and answers team questions about policies and benefits.', features: ['Digital onboarding', 'Evaluations', 'Talent management', '24/7 queries'] },
+      { tag: 'Support',   title: 'Internal Chatbot',   desc: 'Answers team questions instantly using your company knowledge base. Available on all channels.', features: ['Instant answers', 'Knowledge base', 'Multi-channel', 'Smart escalation'] },
+    ];
+    var AGENTS_EN = window.__AGENTS_EN;
+
+    var currentLang = localStorage.getItem('cg-lang') || 'es';
+
+    /* Aplicar traducciones estáticas */
+    function applyLang(lang) {
+      var dict = LANGS[lang];
+      /* textContent */
+      document.querySelectorAll('[data-i18n]').forEach(function(el) {
+        var key = el.getAttribute('data-i18n');
+        if (dict[key] !== undefined) el.textContent = dict[key];
+      });
+      /* innerHTML */
+      document.querySelectorAll('[data-i18n-html]').forEach(function(el) {
+        var key = el.getAttribute('data-i18n-html');
+        if (dict[key] !== undefined) el.innerHTML = dict[key];
+      });
+      /* placeholders */
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(function(el) {
+        var key = el.getAttribute('data-i18n-placeholder');
+        if (dict[key] !== undefined) el.placeholder = dict[key];
+      });
+
+      /* Chips del carrusel de servicios */
+      document.querySelectorAll('.fc-chip').forEach(function(chip) {
+        var cardId = chip.getAttribute('data-feature-id');
+        if (!cardId) return;
+        var span = chip.querySelector('span');
+        if (!span) return;
+        if (lang === 'en' && FEATURES_EN[cardId]) {
+          span.textContent = FEATURES_EN[cardId].label;
+        }
+      });
+
+      /* Descriptions de cards */
+      document.querySelectorAll('.fc-card-desc').forEach(function(el) {
+        var cardId = el.getAttribute('data-feature-id');
+        if (!cardId) return;
+        if (lang === 'en' && FEATURES_EN[cardId]) {
+          el.textContent = FEATURES_EN[cardId].description;
+        }
+      });
+
+      /* Números de cards — actualizar label */
+      document.querySelectorAll('.fc-card-num').forEach(function(el) {
+        var cardId = el.getAttribute('data-feature-id');
+        if (!cardId) return;
+        var num = el.getAttribute('data-feature-num');
+        if (lang === 'en' && FEATURES_EN[cardId]) {
+          el.textContent = num + ' · ' + FEATURES_EN[cardId].label;
+        }
+      });
+
+      /* Agents tabs */
+      document.querySelectorAll('.agents-tab-item').forEach(function(el) {
+        var idx = parseInt(el.getAttribute('data-index'));
+        var h4 = el.querySelector('h4');
+        if (!h4 || isNaN(idx)) return;
+        if (lang === 'en' && AGENTS_EN[idx]) {
+          h4.textContent = AGENTS_EN[idx].title;
+        }
+      });
+
+      /* Agents content panel — si está activo refrescar */
+      var aTag   = document.getElementById('acp-tag');
+      var aTitle = document.getElementById('acp-title');
+      var aDesc  = document.getElementById('acp-desc');
+      var aFeat  = document.getElementById('acp-features');
+      var activeTab = document.querySelector('.agents-tab-item.atab-active');
+      if (aTag && aTitle && aDesc && aFeat && activeTab) {
+        var idx = parseInt(activeTab.getAttribute('data-index'));
+        if (!isNaN(idx) && lang === 'en' && AGENTS_EN[idx]) {
+          var a = AGENTS_EN[idx];
+          aTag.textContent   = a.tag;
+          aTitle.textContent = a.title;
+          aDesc.textContent  = a.desc;
+          aFeat.innerHTML    = a.features.map(function(f) { return '<span class="acp-feature">' + f + '</span>'; }).join('');
+        }
+      }
+
+      /* Botón y label */
+      var label = document.getElementById('lang-label');
+      var btn   = document.getElementById('lang-toggle');
+      if (label) label.textContent = lang === 'es' ? 'EN' : 'ES';
+      if (btn)   btn.title         = lang === 'es' ? 'Switch to English' : 'Cambiar a Español';
+      document.documentElement.lang = lang;
+    }
+
+    function switchLang(lang) {
+      window.__cgLang = lang;
+      applyLang(lang);
+      /* Re-renderizar el panel activo de agents con el nuevo idioma */
+      if (window.__agentActivate && window.__agentCurrent) {
+        window.__agentActivate(window.__agentCurrent());
+      }
+    }
+
+    /* Toggle */
+    document.getElementById('lang-toggle').addEventListener('click', function() {
+      currentLang = currentLang === 'es' ? 'en' : 'es';
+      localStorage.setItem('cg-lang', currentLang);
+      switchLang(currentLang);
+    });
+
+    /* Arranque */
+    window.__cgLang = currentLang;
+    applyLang(currentLang);
+  })();
+  </script>
+
+</body>
+</html>
+  
