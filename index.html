@@ -1210,11 +1210,10 @@
          base y el texto real ("Agendar Llamada") se seguía viendo junto
          al "Agendar" generado por ::before. */
       .nav-links a.nav-cta {
-        height: 36px;          /* misma altura que .lang-toggle-btn (EN) */
-        padding: 0 1rem;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
+        /* mismo padding vertical que la regla base (0.5rem) para que la
+           altura del botón sea idéntica a la de desktop (ej. 1440px);
+           solo se reduce el padding horizontal para ganar espacio. */
+        padding: 0.5rem 1rem;
         font-size: 0;         /* colapsa el texto real (JS/i18n) sin tocarlo en el DOM */
         white-space: nowrap;
       }
