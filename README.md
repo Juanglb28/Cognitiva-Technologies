@@ -14,13 +14,17 @@ cognitiva-deploy/
 ├── politica-tratamiento-datos.html # Política de tratamiento de datos
 ├── vercel.json                     # Configuración Vercel (frontend)
 ├── netlify.toml                    # Configuración Netlify (frontend)
+├── railway.json                    # Configuración Railway (frontend — servicio estático)
+├── package.json                    # Dependencias Node.js del frontend (paquete "serve")
+├── serve.json                      # Rewrites y headers para "serve" en Railway
 ├── requirements.txt                # Dependencias Python (servidor local)
 ├── README.md                       # Este archivo
 └── backend/
     ├── server.js                   # Express API — /api/contact
     ├── package.json                # Dependencias Node.js
     ├── .env.example                # Variables de entorno (plantilla)
-    ├── Procfile                    # Comando de arranque para Railway
+    ├── Procfile                    # Comando de arranque (Railway/Heroku-style)
+    ├── railway.json                # Configuración Railway (backend — API)
     └── .gitignore                  # Exclusiones backend
 ```
 
@@ -308,30 +312,63 @@ curl -X POST http://localhost:3000/api/contact \
 
 ---
 
-### 5. Despliegue del backend en Railway
+### 5. Despliegue completo en Railway (frontend + backend)
+
+Este proyecto se despliega en Railway como **dos servicios independientes** dentro del mismo proyecto, apuntando ambos al mismo repositorio de GitHub pero con **Root Directory** distinto. Ya están incluidos los archivos `railway.json` necesarios para cada uno.
+
+| Servicio | Root Directory | Config | Arranca con |
+|---|---|---|---|
+| `cognitiva-web` (frontend) | `/` (raíz de `cognitiva-deploy`) | `railway.json` + `package.json` + `serve.json` | `npx serve -l $PORT .` |
+| `cognitiva-api` (backend) | `/backend` | `railway.json` + `Procfile` | `node server.js` |
+
+El frontend usa el paquete [`serve`](https://www.npmjs.com/package/serve) como servidor de archivos estáticos (Railway necesita un proceso escuchando en `$PORT`, no sirve HTML "suelto" como Netlify/Vercel). El archivo `serve.json` replica los mismos rewrites (`/identidad`, `/privacidad`, `/datos`) y headers de seguridad que ya usan `vercel.json` y `netlify.toml`.
+
+#### Opción A — Desde el dashboard web (recomendado)
+
+1. Subir `cognitiva-deploy/` a un repositorio de GitHub (si aún no está).
+2. En [railway.app](https://railway.app) → **New Project** → **Deploy from GitHub repo** → seleccionar el repo.
+3. **Servicio backend:**
+   - En el servicio creado, ir a **Settings → Root Directory** → poner `backend`
+   - Renombrar el servicio a `cognitiva-api` (opcional, en **Settings → Service Name**)
+   - En **Variables**, agregar todas las claves de `backend/.env.example` con sus valores reales (`RESEND_API_KEY`, `EMAIL_TO`, `EMAIL_FROM`, `RECAPTCHA_SECRET_KEY`, `RECAPTCHA_MIN_SCORE`, `ALLOWED_ORIGIN`)
+   - En **Settings → Networking** → **Generate Domain** para obtener la URL pública (ej. `https://cognitiva-api.up.railway.app`)
+4. **Servicio frontend:**
+   - En el mismo proyecto, **+ New → GitHub Repo** → seleccionar otra vez el mismo repo
+   - **Settings → Root Directory** → dejar en `/` (raíz de `cognitiva-deploy`)
+   - Renombrar a `cognitiva-web` (opcional)
+   - **Settings → Networking** → **Generate Domain**
+5. Antes de desplegar el frontend, actualizar en `index.html` (líneas ~2424 y ~2427):
+   ```javascript
+   var BACKEND_URL        = 'https://cognitiva-api.up.railway.app'; // URL real del servicio backend
+   var RECAPTCHA_SITE_KEY = '6Le...tu_site_key';
+   ```
+   y en el `<head>`:
+   ```html
+   <script src="https://www.google.com/recaptcha/api.js?render=6Le...tu_site_key" async defer></script>
+   ```
+6. Hacer commit y push — Railway redesplegará automáticamente ambos servicios en cada push (si el auto-deploy está activado).
+
+#### Opción B — Desde la CLI
 
 ```bash
-# 1. Crear cuenta en railway.app
-# 2. Instalar CLI
 npm install -g @railway/cli
-
-# 3. Login
 railway login
 
-# 4. Desde la carpeta backend/
+# Backend
 cd backend
-railway init        # crear nuevo proyecto
-railway up          # desplegar
+railway init                 # crear/asociar proyecto
+railway up                   # desplegar
+railway variables --set "RESEND_API_KEY=re_..." --set "EMAIL_TO=hola@cognitiva.com" \
+  --set "EMAIL_FROM=noreply@cognitiva.com" --set "RECAPTCHA_SECRET_KEY=6Le..." \
+  --set "RECAPTCHA_MIN_SCORE=0.5" --set "ALLOWED_ORIGIN=https://TU-FRONTEND.up.railway.app"
+railway domain                # genera URL pública del backend
 
-# 5. Agregar variables de entorno en el dashboard de Railway:
-#    railway.app → tu proyecto → Variables → agregar todas las de .env
+# Frontend (desde la raíz de cognitiva-deploy)
+cd ..
+railway init                 # segundo servicio en el mismo proyecto (o `railway link` a uno existente)
+railway up
+railway domain                # genera URL pública del frontend
 ```
-
-O alternativamente desde el dashboard web:
-1. [railway.app](https://railway.app) → **New Project** → **Deploy from GitHub**
-2. Seleccionar el repo → configurar **Root Directory** como `/backend`
-3. En **Variables** agregar todas las claves del `.env`
-4. Railway detecta el `Procfile` y ejecuta `node server.js`
 
 La URL pública del backend (ej: `https://cognitiva-api.up.railway.app`) es la que va en `BACKEND_URL` del frontend.
 
@@ -339,10 +376,11 @@ La URL pública del backend (ej: `https://cognitiva-api.up.railway.app`) es la q
 
 ### 6. Actualizar CORS en producción
 
-Una vez desplegado el frontend en su dominio final, actualizar en Railway la variable:
+Una vez desplegado el frontend en su dominio final (el generado por Railway o un dominio propio), actualizar en el servicio backend de Railway la variable:
 ```
-ALLOWED_ORIGIN=https://cognitiva.com
+ALLOWED_ORIGIN=https://cognitiva-web.up.railway.app
 ```
+(o el/los dominios personalizados, separados por coma si son varios).
 
 ---
 

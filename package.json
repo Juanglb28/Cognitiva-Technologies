@@ -1,0 +1,15 @@
+{
+  "name": "cognitiva-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Frontend estático — Cognitiva Technologies (servido en Railway con 'serve')",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "serve -l $PORT ."
+  },
+  "dependencies": {
+    "serve": "^14.2.3"
+  }
+}
