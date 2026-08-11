@@ -27,6 +27,11 @@ const EMAIL_FROM         = process.env.EMAIL_FROM;              // remitente ver
 const resend = new Resend(RESEND_API_KEY);
 const app    = express();
 
+// Railway's edge is a single reverse-proxy hop in front of this app; trust
+// only that hop's X-Forwarded-For so express-rate-limit can read the real
+// client IP instead of erroring on every request.
+app.set('trust proxy', 1);
+
 // ── Security headers (OWASP) ──────────────────────────────────────────────
 app.use(helmet({
   contentSecurityPolicy: false,   // frontend gestiona su propio CSP
