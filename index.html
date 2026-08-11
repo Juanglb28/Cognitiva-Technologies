@@ -860,6 +860,37 @@
       }
       .agents-tab-item.atab-active { border-bottom-color: var(--primary); }
       .atab-progress { display: none; }
+
+      /* Panel del agente — propuesta B: header compacto (ícono + tag/título
+         en fila) y cuerpo apilado a ancho completo (descripción y pills). */
+      .agents-content-panel {
+        display: grid;
+        grid-template-columns: 67.5px 1fr;
+        grid-template-areas:
+          "avatar tag"
+          "avatar title"
+          "desc   desc"
+          "feats  feats";
+        column-gap: 1rem;
+        row-gap: 0.4rem;
+        padding: 1.6rem;
+        min-height: 0;
+      }
+      .acp-body { display: contents; }
+
+      /* Círculo del ícono del agente, 25% más chico que en desktop (90px → 67.5px) */
+      .acp-avatar { grid-area: avatar; align-self: start; width: 67.5px; height: 67.5px; }
+      .acp-avatar svg { width: 30px; height: 30px; }
+
+      .acp-tag   { grid-area: tag;   align-self: end; margin-bottom: 0; }
+      #acp-title { grid-area: title; align-self: start; font-size: 1.15rem; margin-bottom: 0; }
+      #acp-desc {
+        grid-area: desc;
+        margin: 0;
+        padding-top: 0.9rem;
+        border-top: 1px solid var(--border-subtle);
+      }
+      .acp-features { grid-area: feats; margin-top: 0.2rem; }
     }
 
     .agent-avatar {
