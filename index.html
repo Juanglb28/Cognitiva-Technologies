@@ -1252,6 +1252,13 @@
         padding: 0.5rem 1rem;
         font-size: 0;         /* colapsa el texto real (JS/i18n) sin tocarlo en el DOM */
         white-space: nowrap;
+        /* .nav-cta tiene overflow:hidden y es un <a> inline por defecto: con
+           font-size:0 su propia caja de línea colapsa casi a 0 y el overflow
+           recorta el ::before en vez de mostrarlo completo. inline-flex hace
+           que la altura se calcule por el contenido real (el ::before). */
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
       }
       .nav-cta::before {
         content: 'Agendar';
