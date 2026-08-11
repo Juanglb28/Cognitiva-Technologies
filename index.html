@@ -2147,7 +2147,13 @@
 
       /* 1. Obtener token reCAPTCHA v3 */
       grecaptcha.ready(function() {
-        grecaptcha.execute(RECAPTCHA_SITE_KEY, { action: 'contact' })
+        /* Promise.resolve(...).then(...) envuelve el execute() para que un throw
+           síncrono (ej. site key inválido para el dominio) también caiga en el
+           .catch() de abajo, en vez de colgar el botón para siempre. */
+        Promise.resolve()
+          .then(function() {
+            return grecaptcha.execute(RECAPTCHA_SITE_KEY, { action: 'contact' });
+          })
           .then(function(token) {
 
             /* 2. Enviar al backend */
