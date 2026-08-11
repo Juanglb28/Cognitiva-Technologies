@@ -1199,6 +1199,27 @@
       .trust-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
+    /* Nav apretado en laptops pequeños (ej. 1024px): el link "Agendar Llamada"
+       se envolvía en dos líneas y quedaba cortado contra el toggle de idioma. */
+    @media (max-width: 1199px) {
+      .nav-links { gap: 1.25rem; }
+      .nav-links a:not(.nav-cta) { font-size: 0.92rem; }
+      .nav-cta {
+        padding: 0.5rem 1rem;
+        font-size: 0;         /* colapsa el texto real (JS/i18n) sin tocarlo en el DOM */
+        white-space: nowrap;
+      }
+      .nav-cta::before {
+        content: 'Agendar';
+        font-size: 0.88rem;
+        font-family: 'Lexend', sans-serif;
+        font-weight: 600;
+        position: relative;
+        z-index: 1;
+      }
+      html[lang="en"] .nav-cta::before { content: 'Book'; }
+    }
+
     @media (max-width: 768px) {
       .nav-links { display: none; }
       .metrics { grid-template-columns: repeat(2, 1fr); }
