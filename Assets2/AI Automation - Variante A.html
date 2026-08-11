@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AI Automation · Variante A – Pipeline ascendente</title>
+<style>
+
+  :root {
+    --bg: #070B14;
+    --bg-2: #0A1120;
+    --line: rgba(120, 160, 220, 0.10);
+    --line-strong: rgba(140, 180, 240, 0.22);
+    --cyan: oklch(0.78 0.11 220);
+    --blue: oklch(0.70 0.13 245);
+    --violet: oklch(0.70 0.12 290);
+    --doc: rgba(190, 215, 255, 0.85);
+    --ink: rgba(150, 180, 230, 0.55);
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #05080F;
+    font-family: ui-sans-serif, -apple-system, "Segoe UI", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    padding: 28px;
+    justify-content: center;
+    align-items: flex-start;
+  }
+
+  .frame { display: flex; flex-direction: column; gap: 18px; }
+
+  .frame-label {
+    color: rgba(180, 200, 235, 0.55);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 500;
+    padding-left: 4px;
+  }
+  .frame-label b { color: rgba(220, 232, 250, 0.9); font-weight: 600; }
+
+  /* ---- The 4:5 artboard ---- */
+  .art {
+    position: relative;
+    width: 480px;
+    height: 600px;
+    background:
+      radial-gradient(120% 90% at 50% 8%, var(--bg-2) 0%, var(--bg) 55%, #04070D 100%);
+    overflow: hidden;
+    border-radius: 2px;
+    isolation: isolate;
+  }
+
+  /* faint base grid shared */
+  .grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(to right, var(--line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+    background-size: 40px 40px;
+    mask-image: radial-gradient(75% 60% at 50% 38%, #000 30%, transparent 100%);
+    -webkit-mask-image: radial-gradient(75% 60% at 50% 38%, #000 30%, transparent 100%);
+  }
+
+  .vignette {
+    position: absolute; inset: 0;
+    background: radial-gradient(120% 80% at 50% 35%, transparent 45%, rgba(2,4,9,0.7) 100%);
+    pointer-events: none;
+  }
+
+  /* darkened lower zone for text overlay */
+  .text-zone {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    height: 46%;
+    background: linear-gradient(to bottom,
+      transparent 0%,
+      rgba(7,11,20,0.55) 38%,
+      rgba(6,9,17,0.92) 72%,
+      #070B14 100%);
+    pointer-events: none;
+    z-index: 5;
+  }
+
+  svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+  .soft { filter: url(#glow); }
+
+  /* subtle grain */
+  .grain {
+    position: absolute; inset: 0; z-index: 6; opacity: 0.04; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  @media (max-width: 1200px) {
+    .page { transform-origin: top center; }
+  }
+  /* ── single-card view ── */
+  body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+  }
+  .page { padding: 32px; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+        <feGaussianBlur stdDeviation="7" result="b" />
+        <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+      <filter id="glow-lg" x="-120%" y="-120%" width="340%" height="340%">
+        <feGaussianBlur stdDeviation="22" result="b" />
+        <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+      <linearGradient id="flow" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="oklch(0.78 0.11 220)" stop-opacity="0.05"/>
+        <stop offset="45%" stop-color="oklch(0.74 0.12 240)" stop-opacity="0.55"/>
+        <stop offset="100%" stop-color="oklch(0.70 0.12 285)" stop-opacity="0.9"/>
+      </linearGradient>
+      <linearGradient id="flow-h" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="oklch(0.78 0.11 220)" stop-opacity="0.1"/>
+        <stop offset="100%" stop-color="oklch(0.70 0.12 285)" stop-opacity="0.7"/>
+      </linearGradient>
+      <radialGradient id="core" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="oklch(0.92 0.08 230)" stop-opacity="1"/>
+        <stop offset="35%" stop-color="oklch(0.74 0.13 240)" stop-opacity="0.85"/>
+        <stop offset="100%" stop-color="oklch(0.55 0.13 270)" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+  </svg>
+
+<div class="page">
+<div class="frame">
+      <div class="frame-label">Variante A · <b>Pipeline ascendente</b></div>
+      <div class="art" id="artA">
+        <div class="grid"></div>
+        <svg viewBox="0 0 1080 1350" preserveAspectRatio="xMidYMid slice">
+          <!-- focal glow behind processing node -->
+          <ellipse cx="540" cy="620" rx="360" ry="300" fill="url(#core)" opacity="0.45"/>
+
+          <!-- flow lines: from three docs converging into node, then out -->
+          <g fill="none" stroke="url(#flow)" stroke-width="2.5" class="soft" opacity="0.9">
+            <path d="M 250 250 C 320 420, 420 480, 540 600"/>
+            <path d="M 540 200 C 540 380, 540 460, 540 600"/>
+            <path d="M 830 250 C 760 420, 660 480, 540 600"/>
+          </g>
+          <g fill="none" stroke="url(#flow)" stroke-width="2" opacity="0.6" class="soft">
+            <path d="M 540 640 C 460 760, 380 820, 300 940"/>
+            <path d="M 540 640 C 540 780, 540 850, 540 980"/>
+            <path d="M 540 640 C 620 760, 700 820, 780 940"/>
+          </g>
+
+          <!-- moving pulses -->
+          <g fill="oklch(0.92 0.07 225)">
+            <circle r="4" class="soft">
+              <animateMotion dur="3.2s" repeatCount="indefinite" path="M 250 250 C 320 420, 420 480, 540 600"/>
+              <animate attributeName="opacity" values="0;1;1;0" dur="3.2s" repeatCount="indefinite"/>
+            </circle>
+            <circle r="4" class="soft">
+              <animateMotion dur="3.8s" begin="0.6s" repeatCount="indefinite" path="M 830 250 C 760 420, 660 480, 540 600"/>
+              <animate attributeName="opacity" values="0;1;1;0" dur="3.8s" begin="0.6s" repeatCount="indefinite"/>
+            </circle>
+            <circle r="4" class="soft">
+              <animateMotion dur="3.5s" begin="1.1s" repeatCount="indefinite" path="M 540 640 C 540 780, 540 850, 540 980"/>
+              <animate attributeName="opacity" values="0;1;1;0" dur="3.5s" begin="1.1s" repeatCount="indefinite"/>
+            </circle>
+          </g>
+
+          <!-- document glyphs (rounded rects + thin lines + folded corner) -->
+          <!-- doc 1 -->
+          <g transform="translate(190 165)">
+            <rect width="120" height="150" rx="10" fill="#0C1424" stroke="var(--line-strong)" stroke-width="1.5"/>
+            <path d="M 96 0 L 120 24 L 96 24 Z" fill="rgba(150,180,230,0.25)"/>
+            <g stroke="var(--ink)" stroke-width="3" stroke-linecap="round">
+              <line x1="22" y1="50" x2="78" y2="50"/>
+              <line x1="22" y1="72" x2="92" y2="72"/>
+              <line x1="22" y1="94" x2="68" y2="94"/>
+              <line x1="22" y1="116" x2="84" y2="116"/>
+            </g>
+          </g>
+          <!-- doc 2 (center, slightly elevated) -->
+          <g transform="translate(478 110)">
+            <rect width="124" height="156" rx="10" fill="#0E182B" stroke="var(--line-strong)" stroke-width="1.5"/>
+            <path d="M 100 0 L 124 24 L 100 24 Z" fill="rgba(150,180,230,0.3)"/>
+            <g stroke="oklch(0.78 0.10 230)" stroke-width="3" stroke-linecap="round" opacity="0.7">
+              <line x1="24" y1="52" x2="84" y2="52"/>
+              <line x1="24" y1="76" x2="100" y2="76"/>
+              <line x1="24" y1="100" x2="72" y2="100"/>
+            </g>
+          </g>
+          <!-- doc 3 -->
+          <g transform="translate(770 165)">
+            <rect width="120" height="150" rx="10" fill="#0C1424" stroke="var(--line-strong)" stroke-width="1.5"/>
+            <path d="M 96 0 L 120 24 L 96 24 Z" fill="rgba(150,180,230,0.25)"/>
+            <g stroke="var(--ink)" stroke-width="3" stroke-linecap="round">
+              <line x1="22" y1="50" x2="78" y2="50"/>
+              <line x1="22" y1="72" x2="92" y2="72"/>
+              <line x1="22" y1="94" x2="68" y2="94"/>
+            </g>
+          </g>
+
+          <!-- central processing node -->
+          <g transform="translate(540 620)">
+            <circle r="62" fill="#0B1322" stroke="oklch(0.78 0.11 230)" stroke-width="2" class="soft" opacity="0.95"/>
+            <circle r="62" fill="none" stroke="oklch(0.74 0.12 250)" stroke-width="1" opacity="0.4">
+              <animate attributeName="r" values="62;120" dur="3s" repeatCount="indefinite"/>
+              <animate attributeName="opacity" values="0.5;0" dur="3s" repeatCount="indefinite"/>
+            </circle>
+            <!-- abstract circuit/spark inside -->
+            <g stroke="oklch(0.9 0.08 225)" stroke-width="2.5" fill="none" stroke-linecap="round" class="soft">
+              <path d="M -22 0 L -6 0 L 2 -14 L 12 12 L 20 0 L 30 0"/>
+            </g>
+            <circle r="3" cy="0" cx="-22" fill="oklch(0.92 0.06 220)"/>
+            <circle r="3" cy="0" cx="30" fill="oklch(0.92 0.06 220)"/>
+          </g>
+
+          <!-- output endpoints -->
+          <g fill="#0B1322" stroke="var(--line-strong)" stroke-width="1.5">
+            <circle cx="300" cy="945" r="14" class="soft"/>
+            <circle cx="540" cy="985" r="14" class="soft"/>
+            <circle cx="780" cy="945" r="14" class="soft"/>
+          </g>
+        </svg>
+        <div class="vignette"></div>
+        <div class="text-zone"></div>
+        <div class="grain"></div>
+      </div>
+    </div>
+</div>
+
+</body>
+</html>

@@ -2009,6 +2009,12 @@
     }
 
     function closeModal() {
+      /* Quitar el foco de cualquier elemento dentro del modal antes de
+         ocultarlo — si no, el navegador bloquea el aria-hidden porque
+         quedaría un descendiente enfocado dentro de un contenedor oculto. */
+      if (modal.contains(document.activeElement)) {
+        document.activeElement.blur();
+      }
       modal.classList.remove('modal-visible');
       document.body.style.overflow = '';
       setTimeout(function() {
@@ -2399,7 +2405,6 @@
     }, { passive: false });
 
     render();
-    startTimer();
   })();
   </script>
 

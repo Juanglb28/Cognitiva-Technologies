@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Agentes IA · Variante A – Constelación</title>
+<style>
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #04070E; font-family: ui-sans-serif, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
+
+  .page { display: flex; flex-wrap: wrap; gap: 24px; padding: 28px; justify-content: center; align-items: flex-start; }
+  .frame { display: flex; flex-direction: column; gap: 16px; }
+  .frame-label { color: rgba(170,155,220,0.48); font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 500; padding-left: 4px; }
+  .frame-label b { color: rgba(210,200,240,0.85); font-weight: 600; }
+
+  .art {
+    position: relative;
+    width: 480px; height: 600px;
+    background: radial-gradient(110% 85% at 50% 32%, #0D1230 0%, #070B14 52%, #040810 100%);
+    overflow: hidden; border-radius: 2px; isolation: isolate;
+  }
+
+  .grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(to right,  rgba(110,90,190,0.09) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(110,90,190,0.09) 1px, transparent 1px);
+    background-size: 36px 36px;
+    mask-image: radial-gradient(68% 52% at 50% 36%, #000 20%, transparent 100%);
+    -webkit-mask-image: radial-gradient(68% 52% at 50% 36%, #000 20%, transparent 100%);
+  }
+
+  .vignette {
+    position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(100% 68% at 50% 32%, transparent 38%, rgba(4,7,16,0.70) 100%);
+  }
+
+  .text-zone {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 46%;
+    background: linear-gradient(to bottom,
+      transparent 0%, rgba(7,11,20,0.52) 34%,
+      rgba(6,9,17,0.93) 68%, #070B14 100%);
+    pointer-events: none; z-index: 5;
+  }
+
+  .grain {
+    position: absolute; inset: 0; z-index: 6; opacity: 0.038; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='fn'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23fn)'/%3E%3C/svg%3E");
+  }
+
+  svg.scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  /* ── single-card view ── */
+  body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+  }
+  .page { padding: 32px; }
+
+  .frame-label { display: none !important; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
+  <defs>
+    <filter id="f-glow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="f-halo" x="-200%" y="-200%" width="500%" height="500%">
+      <feGaussianBlur stdDeviation="28" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+</svg>
+
+<div class="page">
+<div class="frame">
+    <div class="frame-label">Variante A · <b>Constelación</b></div>
+    <div class="art" id="artA">
+      <div class="grid"></div>
+
+      <svg class="scene" viewBox="0 0 1080 1350" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <radialGradient id="a-ambient" cx="50%" cy="50%" r="50%">
+            <stop offset="0%"   stop-color="#4422BB" stop-opacity="0.22"/>
+            <stop offset="100%" stop-color="#2010AA" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="a-core" cx="50%" cy="50%" r="50%">
+            <stop offset="0%"   stop-color="#C4AEFF" stop-opacity="1"/>
+            <stop offset="40%"  stop-color="#7755DD" stop-opacity="0.80"/>
+            <stop offset="100%" stop-color="#3322AA" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="a-ln" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0%"   stop-color="#7755EE" stop-opacity="0.65"/>
+            <stop offset="100%" stop-color="#9977FF" stop-opacity="0.18"/>
+          </linearGradient>
+          <linearGradient id="a-ls" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%"   stop-color="#7755EE" stop-opacity="0.65"/>
+            <stop offset="100%" stop-color="#9977FF" stop-opacity="0.18"/>
+          </linearGradient>
+          <linearGradient id="a-le" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%"   stop-color="#7755EE" stop-opacity="0.65"/>
+            <stop offset="100%" stop-color="#9977FF" stop-opacity="0.18"/>
+          </linearGradient>
+          <linearGradient id="a-lw" x1="1" y1="0" x2="0" y2="0">
+            <stop offset="0%"   stop-color="#7755EE" stop-opacity="0.65"/>
+            <stop offset="100%" stop-color="#9977FF" stop-opacity="0.18"/>
+          </linearGradient>
+        </defs>
+
+        <!-- ambient field -->
+        <ellipse cx="540" cy="490" rx="420" ry="360" fill="url(#a-ambient)"/>
+
+        <!-- connection arms -->
+        <line x1="540" y1="424" x2="540" y2="244" stroke="url(#a-ln)" stroke-width="1.8"/>
+        <line x1="540" y1="556" x2="540" y2="726" stroke="url(#a-ls)" stroke-width="1.8"/>
+        <line x1="608" y1="490" x2="818" y2="490" stroke="url(#a-le)" stroke-width="1.8"/>
+        <line x1="472" y1="490" x2="262" y2="490" stroke="url(#a-lw)" stroke-width="1.8"/>
+
+        <!-- animated pulses inbound to hub -->
+        <circle r="4" fill="#B09AFF" filter="url(#f-glow)">
+          <animateMotion dur="2.9s" repeatCount="indefinite" path="M 540 244 L 540 424"/>
+          <animate attributeName="opacity" values="0;1;1;0" dur="2.9s" repeatCount="indefinite"/>
+        </circle>
+        <circle r="4" fill="#B09AFF" filter="url(#f-glow)">
+          <animateMotion dur="3.3s" begin="0.8s" repeatCount="indefinite" path="M 818 490 L 608 490"/>
+          <animate attributeName="opacity" values="0;1;1;0" dur="3.3s" begin="0.8s" repeatCount="indefinite"/>
+        </circle>
+        <circle r="4" fill="#B09AFF" filter="url(#f-glow)">
+          <animateMotion dur="3.1s" begin="1.5s" repeatCount="indefinite" path="M 262 490 L 472 490"/>
+          <animate attributeName="opacity" values="0;1;1;0" dur="3.1s" begin="1.5s" repeatCount="indefinite"/>
+        </circle>
+        <circle r="4" fill="#B09AFF" filter="url(#f-glow)">
+          <animateMotion dur="2.7s" begin="0.4s" repeatCount="indefinite" path="M 540 726 L 540 556"/>
+          <animate attributeName="opacity" values="0;1;1;0" dur="2.7s" begin="0.4s" repeatCount="indefinite"/>
+        </circle>
+
+        <!-- ── POD N: Financiero ── -->
+        <g transform="translate(540,192)">
+          <circle r="54" fill="#080E20" stroke="#6644CC" stroke-width="1.6"/>
+          <!-- bar chart glyph -->
+          <rect x="-18" y="0"  width="10" height="18" rx="2" fill="#9977EE" opacity="0.85"/>
+          <rect x="-4"  y="-12" width="10" height="30" rx="2" fill="#9977EE" opacity="0.85"/>
+          <rect x="10"  y="-6"  width="10" height="24" rx="2" fill="#9977EE" opacity="0.85"/>
+          <!-- status indicator -->
+          <circle cx="40" cy="-40" r="5" fill="#8866DD">
+            <animate attributeName="opacity" values="0.35;1;0.35" dur="2.6s" repeatCount="indefinite"/>
+          </circle>
+        </g>
+
+        <!-- ── POD E: Comercial ── -->
+        <g transform="translate(870,490)">
+          <circle r="54" fill="#080E20" stroke="#6644CC" stroke-width="1.6"/>
+          <!-- trend arrow glyph -->
+          <polyline points="-22,12 -6,-8 10,2 26,-14" fill="none" stroke="#9977EE" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+          <polyline points="14,-14 26,-14 26,-2"        fill="none" stroke="#9977EE" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+          <circle cx="40" cy="-40" r="5" fill="#8866DD">
+            <animate attributeName="opacity" values="0.35;1;0.35" dur="3.2s" begin="0.4s" repeatCount="indefinite"/>
+          </circle>
+        </g>
+
+        <!-- ── POD W: RRHH ── -->
+        <g transform="translate(210,490)">
+          <circle r="54" fill="#080E20" stroke="#6644CC" stroke-width="1.6"/>
+          <!-- person glyph -->
+          <circle cx="0" cy="-14" r="10" fill="none" stroke="#9977EE" stroke-width="2.8" opacity="0.85"/>
+          <path d="M -22 18 Q 0 2 22 18" fill="none" stroke="#9977EE" stroke-width="2.8" stroke-linecap="round" opacity="0.85"/>
+          <circle cx="40" cy="-40" r="5" fill="#8866DD">
+            <animate attributeName="opacity" values="0.35;1;0.35" dur="2.9s" begin="0.9s" repeatCount="indefinite"/>
+          </circle>
+        </g>
+
+        <!-- ── POD S: Documental ── -->
+        <g transform="translate(540,778)">
+          <circle r="54" fill="#080E20" stroke="#6644CC" stroke-width="1.6"/>
+          <!-- stacked pages glyph -->
+          <rect x="-16" y="-22" width="32" height="42" rx="4" fill="none" stroke="#9977EE" stroke-width="2.5" opacity="0.85"/>
+          <line x1="-8" y1="-8"  x2="10"  y2="-8"  stroke="#9977EE" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
+          <line x1="-8" y1="2"   x2="12"  y2="2"   stroke="#9977EE" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
+          <line x1="-8" y1="12"  x2="5"   y2="12"  stroke="#9977EE" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
+          <circle cx="40" cy="-40" r="5" fill="#8866DD">
+            <animate attributeName="opacity" values="0.35;1;0.35" dur="3.5s" begin="1.3s" repeatCount="indefinite"/>
+          </circle>
+        </g>
+
+        <!-- ── CENTRAL HUB ── -->
+        <g transform="translate(540,490)">
+          <!-- halo glow -->
+          <circle r="130" fill="#3B22BB" opacity="0.18" filter="url(#f-halo)"/>
+          <!-- outer dashed ring -->
+          <circle r="78" fill="none" stroke="#6644BB" stroke-width="0.9" stroke-dasharray="6 12" opacity="0.55"/>
+          <!-- main ring -->
+          <circle r="66" fill="#080E20" stroke="#7755CC" stroke-width="1.8"/>
+          <!-- expanding pulse -->
+          <circle r="66" fill="none" stroke="#8866EE" stroke-width="1.2" opacity="0">
+            <animate attributeName="r"       values="66;160" dur="3.6s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0.5;0"  dur="3.6s" repeatCount="indefinite"/>
+          </circle>
+          <!-- inner field -->
+          <circle r="44" fill="#1A0E44" opacity="0.7"/>
+          <!-- spark waveform -->
+          <path d="M -22 0 L -10 0 L -2 -13 L 8 12 L 18 0 L 28 0"
+                fill="none" stroke="#C4AEFF" stroke-width="2.6" stroke-linecap="round" opacity="0.9"/>
+          <!-- core dot -->
+          <circle r="8" fill="url(#a-core)">
+            <animate attributeName="r" values="8;11;8" dur="2.8s" repeatCount="indefinite"/>
+          </circle>
+        </g>
+      </svg>
+
+      <div class="vignette"></div>
+      <div class="text-zone"></div>
+      <div class="grain"></div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

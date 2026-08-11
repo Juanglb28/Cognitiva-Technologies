@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>QA as a Service · Variante C – Auditoría de código</title>
+<style>
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #040710; font-family: ui-sans-serif, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
+  .page { display: flex; flex-wrap: wrap; gap: 24px; padding: 28px; justify-content: center; align-items: flex-start; }
+  .frame { display: flex; flex-direction: column; gap: 16px; }
+  .frame-label { color: rgba(160,40,70,0.45); font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 500; padding-left: 4px; }
+  .frame-label b { color: rgba(220,110,130,0.85); font-weight: 600; }
+
+  .art {
+    position: relative;
+    width: 480px; height: 600px;
+    background: radial-gradient(110% 85% at 50% 34%, #0E0708 0%, #070B14 50%, #04080F 100%);
+    overflow: hidden; border-radius: 2px; isolation: isolate;
+  }
+
+  .grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(to right,  rgba(140,30,55,0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(140,30,55,0.07) 1px, transparent 1px);
+    background-size: 36px 36px;
+    mask-image: radial-gradient(66% 50% at 50% 36%, #000 18%, transparent 100%);
+    -webkit-mask-image: radial-gradient(66% 50% at 50% 36%, #000 18%, transparent 100%);
+  }
+
+  .vignette {
+    position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(100% 66% at 50% 30%, transparent 36%, rgba(4,6,16,0.74) 100%);
+  }
+
+  .text-zone {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 46%;
+    background: linear-gradient(to bottom,
+      transparent 0%, rgba(7,9,20,0.54) 34%,
+      rgba(6,7,17,0.94) 68%, #070B14 100%);
+    pointer-events: none; z-index: 5;
+  }
+
+  .grain {
+    position: absolute; inset: 0; z-index: 6; opacity: 0.036; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='qn'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.87' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23qn)'/%3E%3C/svg%3E");
+  }
+
+  svg.scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  /* ── single-card view ── */
+  body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+  }
+  .page { padding: 32px; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
+  <defs>
+    <filter id="qf-glow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="qf-halo" x="-200%" y="-200%" width="500%" height="500%">
+      <feGaussianBlur stdDeviation="30"/>
+    </filter>
+  </defs>
+</svg>
+
+<div class="page">
+<div class="frame">
+    <div class="frame-label">Variante C · <b>Auditoría de código</b></div>
+    <div class="art" id="artC">
+      <div class="grid"></div>
+      <svg class="scene" viewBox="0 0 1080 1350" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <radialGradient id="c-amb" cx="48%" cy="40%" r="50%">
+            <stop offset="0%"   stop-color="#6B1028" stop-opacity="0.28"/>
+            <stop offset="100%" stop-color="#280810" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="c-core" cx="50%" cy="50%" r="50%">
+            <stop offset="0%"   stop-color="#FFC0C0" stop-opacity="1"/>
+            <stop offset="100%" stop-color="#6B1028" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="c-cursor" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%"   stop-color="#882038" stop-opacity="0.08"/>
+            <stop offset="40%"  stop-color="#CC4060" stop-opacity="0.65"/>
+            <stop offset="60%"  stop-color="#CC4060" stop-opacity="0.65"/>
+            <stop offset="100%" stop-color="#882038" stop-opacity="0.08"/>
+          </linearGradient>
+          <!-- highlight fill for flagged lines -->
+          <linearGradient id="c-hl" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%"   stop-color="#8B1828" stop-opacity="0.35"/>
+            <stop offset="80%"  stop-color="#6B1020" stop-opacity="0.10"/>
+            <stop offset="100%" stop-color="#6B1020" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+
+        <!-- ambient -->
+        <ellipse cx="520" cy="410" rx="420" ry="340" fill="url(#c-amb)" filter="url(#qf-halo)"/>
+
+        <!-- ── INSPECTION CURSOR LINE ── -->
+        <line x1="430" y1="110" x2="430" y2="720" stroke="url(#c-cursor)" stroke-width="1.6"/>
+        <!-- cursor top/bottom caps -->
+        <line x1="422" y1="114" x2="438" y2="114" stroke="#CC4060" stroke-width="1.4" stroke-linecap="round" opacity="0.65"/>
+        <line x1="422" y1="716" x2="438" y2="716" stroke="#CC4060" stroke-width="1.4" stroke-linecap="round" opacity="0.45"/>
+
+        <!-- line number gutter (left edge) -->
+        <line x1="88" y1="110" x2="88" y2="720" stroke="#5A1020" stroke-width="0.9" opacity="0.45"/>
+
+        <!-- ── CODE LINES: 30 rows every 20px from y=128 to y=708 ── -->
+        <!-- Normal lines (dim): varying widths from x=112 to x_end -->
+        <g stroke="#5A1828" stroke-width="1.3" stroke-linecap="round" opacity="0.30">
+          <line x1="112" y1="128" x2="640" y2="128"/>
+          <line x1="112" y1="148" x2="520" y2="148"/>
+          <line x1="112" y1="168" x2="700" y2="168"/>
+          <line x1="112" y1="188" x2="480" y2="188"/>
+          <!-- gap at y=208 (highlighted) -->
+          <line x1="112" y1="228" x2="580" y2="228"/>
+          <line x1="112" y1="248" x2="660" y2="248"/>
+          <line x1="112" y1="268" x2="500" y2="268"/>
+          <line x1="112" y1="288" x2="720" y2="288"/>
+          <line x1="112" y1="308" x2="440" y2="308"/>
+          <!-- gap at y=328 (highlighted) -->
+          <line x1="112" y1="348" x2="600" y2="348"/>
+          <line x1="112" y1="368" x2="680" y2="368"/>
+          <line x1="112" y1="388" x2="520" y2="388"/>
+          <line x1="112" y1="408" x2="460" y2="408"/>
+          <!-- gap at y=428 (highlighted) -->
+          <line x1="112" y1="448" x2="740" y2="448"/>
+          <line x1="112" y1="468" x2="560" y2="468"/>
+          <line x1="112" y1="488" x2="620" y2="488"/>
+          <line x1="112" y1="508" x2="500" y2="508"/>
+          <!-- gap at y=528 (highlighted) -->
+          <line x1="112" y1="548" x2="640" y2="548"/>
+          <line x1="112" y1="568" x2="580" y2="568"/>
+          <line x1="112" y1="588" x2="480" y2="588"/>
+          <line x1="112" y1="608" x2="700" y2="608"/>
+          <line x1="112" y1="628" x2="520" y2="628"/>
+          <line x1="112" y1="648" x2="660" y2="648"/>
+          <line x1="112" y1="668" x2="440" y2="668"/>
+          <line x1="112" y1="688" x2="600" y2="688"/>
+          <line x1="112" y1="708" x2="540" y2="708"/>
+        </g>
+
+        <!-- ── HIGHLIGHTED / FLAGGED LINES (4 audit findings) ── -->
+        <!-- Finding 1: y=208 -->
+        <rect x="88" y="199" width="860" height="22" rx="0" fill="url(#c-hl)"/>
+        <rect x="88" y="199" width="4" height="22" fill="#DD4060" opacity="0.9"/>
+        <line x1="112" y1="210" x2="780" y2="210" stroke="#CC4060" stroke-width="1.6" stroke-linecap="round" opacity="0.80"/>
+        <!-- annotation dot on right -->
+        <circle cx="920" cy="210" r="7" fill="#0E0810" stroke="#CC4060" stroke-width="1.5"/>
+        <circle cx="920" cy="210" r="3" fill="#DD5070" opacity="0.9"/>
+
+        <!-- Finding 2: y=328 -->
+        <rect x="88" y="319" width="860" height="22" rx="0" fill="url(#c-hl)"/>
+        <rect x="88" y="319" width="4" height="22" fill="#DD4060" opacity="0.85"/>
+        <line x1="112" y1="330" x2="620" y2="330" stroke="#CC4060" stroke-width="1.6" stroke-linecap="round" opacity="0.75"/>
+        <circle cx="920" cy="330" r="7" fill="#0E0810" stroke="#AA3050" stroke-width="1.5"/>
+        <circle cx="920" cy="330" r="3" fill="#DD5070" opacity="0.85">
+          <animate attributeName="opacity" values="0.5;1;0.5" dur="2.2s" repeatCount="indefinite"/>
+        </circle>
+
+        <!-- Finding 3: y=428 -->
+        <rect x="88" y="419" width="860" height="22" rx="0" fill="url(#c-hl)"/>
+        <rect x="88" y="419" width="4" height="22" fill="#DD4060" opacity="0.85"/>
+        <line x1="112" y1="430" x2="700" y2="430" stroke="#CC4060" stroke-width="1.6" stroke-linecap="round" opacity="0.80"/>
+        <circle cx="920" cy="430" r="7" fill="#0E0810" stroke="#CC4060" stroke-width="1.5"/>
+        <circle cx="920" cy="430" r="3" fill="#DD5070" opacity="0.9">
+          <animate attributeName="opacity" values="0.5;1;0.5" dur="1.8s" begin="0.4s" repeatCount="indefinite"/>
+        </circle>
+
+        <!-- Finding 4: y=528 -->
+        <rect x="88" y="519" width="860" height="22" rx="0" fill="url(#c-hl)"/>
+        <rect x="88" y="519" width="4" height="22" fill="#AA3050" opacity="0.7"/>
+        <line x1="112" y1="530" x2="560" y2="530" stroke="#AA3050" stroke-width="1.5" stroke-linecap="round" opacity="0.65"/>
+        <circle cx="920" cy="530" r="7" fill="#0E0810" stroke="#882038" stroke-width="1.4"/>
+        <circle cx="920" cy="530" r="3" fill="#CC4060" opacity="0.75"/>
+
+        <!-- ── CURSOR INTERSECTION GLOW on finding 3 (active inspection) ── -->
+        <g transform="translate(430,430)">
+          <circle r="8" fill="#1A0810" stroke="#CC4060" stroke-width="1.4"/>
+          <circle r="8" fill="none" stroke="#EE7080" stroke-width="1" opacity="0">
+            <animate attributeName="r"       values="8;45"  dur="2.4s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0.5;0" dur="2.4s" repeatCount="indefinite"/>
+          </circle>
+          <circle r="3.5" fill="url(#c-core)"/>
+        </g>
+
+        <!-- ── connection lines from annotation dots to right edge callouts ── -->
+        <g stroke="#882038" stroke-width="0.9" stroke-dasharray="4 6" opacity="0.45">
+          <line x1="927" y1="210" x2="970" y2="210"/>
+          <line x1="927" y1="330" x2="970" y2="330"/>
+          <line x1="927" y1="430" x2="970" y2="430"/>
+          <line x1="927" y1="530" x2="970" y2="530"/>
+        </g>
+        <!-- right callout bars -->
+        <g stroke="#882038" stroke-width="1.2" stroke-linecap="round" opacity="0.5">
+          <line x1="972" y1="202" x2="972" y2="218"/>
+          <line x1="972" y1="322" x2="972" y2="338"/>
+          <line x1="972" y1="422" x2="972" y2="438"/>
+          <line x1="972" y1="522" x2="972" y2="538"/>
+        </g>
+
+        <!-- corner bracket ornaments -->
+        <g stroke="#5A1828" stroke-width="1.1" fill="none" opacity="0.45">
+          <path d="M 76 102 L 76 90 L 88 90"/>
+          <path d="M 984 102 L 984 90 L 972 90"/>
+          <path d="M 76 726 L 76 738 L 88 738"/>
+        </g>
+      </svg>
+      <div class="vignette"></div>
+      <div class="text-zone"></div>
+      <div class="grain"></div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
