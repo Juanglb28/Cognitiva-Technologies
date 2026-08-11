@@ -537,8 +537,14 @@
         0 0 40px rgba(14,165,233,0.18);
     }
 
+    /* El iframe se renderiza siempre a su tamaño "de diseño" (480×600, el
+       mismo que el contenedor tiene en desktop ≥1440px, donde el HTML
+       animado se ve correcto) y luego se reduce con transform:scale vía JS
+       (updateIframeScale) para que en pantallas chicas se vea una miniatura
+       fiel en vez de que el HTML interno reajuste su propio layout. */
     .fc-card iframe {
-      width: 100%; height: 100%;
+      width: 480px; height: 600px;
+      transform-origin: top left;
       border: none;
       display: block;
       pointer-events: none;
@@ -548,11 +554,10 @@
     }
     .fc-card iframe::-webkit-scrollbar { display: none; }
 
-    /* Shift iframe content up for cards where the source HTML shows a title label */
+    /* Shift iframe content up for cards where the source HTML shows a title label.
+       El offset (-84px = 14% de 600px) se combina con el scale en JS. */
     .fc-card-shift iframe {
-      height: 118%;
-      transform: translateY(-14%);
-      transform-origin: top center;
+      height: 708px;
     }
 
     .fc-card.fc-active iframe { filter: none; }
@@ -2350,6 +2355,24 @@
       cardsArea.appendChild(div);
       return div;
     });
+
+    /* Escala cada iframe (dibujado a su tamaño de diseño 480×600) para que
+       ocupe exactamente el ancho real de .fc-cards-area en cualquier
+       resolución, preservando el aspecto "correcto" de 1440px+ en vez de
+       dejar que el HTML interno reajuste su propio layout al achicarse. */
+    const IFRAME_BASE_W = 480;
+    const IFRAME_SHIFT_PX = 84; // 14% de 600px, mismo desplazamiento que antes en %
+    function updateIframeScale() {
+      const scale = cardsArea.offsetWidth / IFRAME_BASE_W;
+      cardEls.forEach(function(card) {
+        const iframe = card.querySelector('iframe');
+        if (!iframe) return;
+        const shift = card.classList.contains('fc-card-shift') ? ' translateY(-' + IFRAME_SHIFT_PX + 'px)' : '';
+        iframe.style.transform = 'scale(' + scale + ')' + shift;
+      });
+    }
+    updateIframeScale();
+    window.addEventListener('resize', updateIframeScale);
 
     function render() {
       const cur = ((step % N) + N) % N;
