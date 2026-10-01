@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /Assets2/
+Disallow: /backend/
+
+Sitemap: https://cognitivatechnologies.dev/sitemap.xml
