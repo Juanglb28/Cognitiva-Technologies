@@ -1280,7 +1280,6 @@
     }
 
     @media (max-width: 768px) {
-      .nav-links { display: none; }
       .metrics { grid-template-columns: repeat(2, 1fr); }
       .fc-left { min-height: 180px; }
       .trust-grid { grid-template-columns: 1fr; }
@@ -1575,6 +1574,88 @@
       border-color: var(--primary); color: var(--primary-light);
       transform: rotate(90deg);
     }
+
+    /* ── MENÚ HAMBURGUESA (< 1024px) ── */
+    .nav-toggle, .nav-backdrop { display: none; }
+    @media (max-width: 1023px) {
+      .nav-toggle {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 5px;
+        width: 44px;
+        height: 44px;
+        padding: 0 10px;
+        margin-right: -10px;
+        background: none;
+        border: 0;
+        cursor: pointer;
+        position: relative;
+        z-index: 102;
+      }
+      .nav-toggle span {
+        display: block;
+        height: 2px;
+        border-radius: 2px;
+        background: var(--gradient);
+        transition: transform 0.3s ease, opacity 0.2s ease;
+      }
+      nav.nav-open .nav-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+      nav.nav-open .nav-toggle span:nth-child(2) { opacity: 0; }
+      nav.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+      .nav-links {
+        display: flex;
+        position: fixed;
+        top: 70px; right: 0; bottom: 0;
+        width: min(300px, 100%);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        padding: 1.25rem 1.75rem 2rem;
+        background: #060810;
+        border-left: 1px solid var(--border-subtle);
+        box-shadow: -12px 0 32px rgba(0,0,0,0.45);
+        overflow-y: auto;
+        transform: translateX(100%);
+        visibility: hidden;
+        transition: transform 0.3s ease, visibility 0s linear 0.3s;
+        z-index: 101;
+      }
+      nav.nav-open .nav-links {
+        transform: none;
+        visibility: visible;
+        transition: transform 0.3s ease;
+      }
+      .nav-links li { width: 100%; padding: 0.55rem 0; }
+      .nav-links a:not(.nav-cta) { display: inline-block; font-size: 1.05rem; }
+      .nav-links a.nav-cta {
+        display: block;
+        width: 100%;
+        margin-top: 0.75rem;
+        padding: 0.75rem 1rem;
+        font-size: 0.95rem;
+        text-align: center;
+        white-space: normal;
+      }
+      html .nav-links a.nav-cta::before { content: none; }
+
+      .nav-backdrop {
+        display: block;
+        position: fixed;
+        top: 70px; left: 0; right: 0; bottom: 0;
+        background: rgba(0,0,0,0.5);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+        z-index: 99;
+      }
+      body.nav-menu-open .nav-backdrop {
+        opacity: 1;
+        visibility: visible;
+        transition: opacity 0.3s ease;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1595,7 +1676,7 @@
       </svg>
       Cognitiva<span> Technologies</span>
     </a>
-    <ul class="nav-links">
+    <ul class="nav-links" id="nav-links">
       <li><a href="cognitiva-identidad.html" data-i18n="nav.identity">Identidad</a></li>
       <li><a href="#servicios" data-i18n="nav.services">Servicios</a></li>
       <li><a href="#agentes" data-i18n="nav.agents">Agentes IA</a></li>
@@ -1611,7 +1692,11 @@
         </button>
       </li>
     </ul>
+    <button class="nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span><span></span>
+    </button>
   </nav>
+  <div class="nav-backdrop" aria-hidden="true"></div>
 
   <!-- HERO -->
   <section class="hero">
@@ -2839,6 +2924,30 @@
   })();
   </script>
 
+  <!-- Menú hamburguesa (< 1024px) -->
+  <script>
+    (function () {
+      var nav = document.querySelector('nav');
+      var btn = document.querySelector('.nav-toggle');
+      var backdrop = document.querySelector('.nav-backdrop');
+      if (!nav || !btn) return;
+      function setOpen(open) {
+        nav.classList.toggle('nav-open', open);
+        document.body.classList.toggle('nav-menu-open', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        btn.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+      }
+      btn.addEventListener('click', function () { setOpen(!nav.classList.contains('nav-open')); });
+      if (backdrop) backdrop.addEventListener('click', function () { setOpen(false); });
+      nav.querySelectorAll('.nav-links a').forEach(function (a) {
+        a.addEventListener('click', function () { setOpen(false); });
+      });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+      var mq = window.matchMedia('(min-width: 1024px)');
+      var onChange = function (e) { if (e.matches) setOpen(false); };
+      if (mq.addEventListener) mq.addEventListener('change', onChange); else mq.addListener(onChange);
+    })();
+  </script>
 </body>
 </html>
   
